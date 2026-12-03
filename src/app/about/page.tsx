@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Stagger } from "@/components/motion/stagger";
 import { StaggerItem } from "@/components/motion/stagger-item";
-import { BeliefCard } from "@/components/cards/belief-card";
+import { BeliefsTimeline } from "@/components/sections/beliefs-timeline";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { BELIEFS } from "@/data/beliefs";
@@ -37,13 +37,7 @@ export default function AboutPage() {
           <p className="annotation">What we hold to</p>
         </FadeIn>
 
-        <Stagger className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2">
-          {BELIEFS.map((belief) => (
-            <StaggerItem key={belief.claim}>
-              <BeliefCard belief={belief} />
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <BeliefsTimeline beliefs={BELIEFS} />
       </Section>
 
       <Section>
