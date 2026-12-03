@@ -30,8 +30,8 @@ export default function ContactPage() {
         </h1>
       </FadeIn>
 
-      <div className="mt-14 grid gap-14 md:grid-cols-[1fr_1.4fr] md:gap-20">
-        <FadeIn delay={0.1}>
+      <div className="mt-14 grid gap-14 md:grid-cols-[1fr_1.4fr] md:gap-20 overflow-hidden">
+        <FadeIn delay={0.1} x={-24} y={0}>
           <p className="lede">
             Send the shape of the problem. We&apos;ll come back within one
             working day with either a question or a plan.
@@ -56,7 +56,7 @@ export default function ContactPage() {
           </dl>
         </FadeIn>
 
-        <FadeIn delay={0.2}>
+        <FadeIn delay={0.2} x={24} y={0}>
           <ContactForm />
         </FadeIn>
       </div>
