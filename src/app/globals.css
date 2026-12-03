@@ -13,9 +13,9 @@
   --color-signal: #1550e0;
   --color-pulse: #00c2ff;
 
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --module: 4rem;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -71,20 +71,19 @@
   .display-lg,
   .display-md {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 112;
     font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 0.94;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
     text-wrap: balance;
   }
 
-  .display-xl { font-size: clamp(2.75rem, 7.5vw, 6.5rem); }
-  .display-lg { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+  .display-xl { font-size: clamp(2.65rem, 6.8vw, 5.75rem); }
+  .display-lg { font-size: clamp(1.95rem, 4.2vw, 3.25rem); }
 
   .display-md {
-    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    font-size: clamp(1.325rem, 2.1vw, 1.75rem);
     letter-spacing: -0.02em;
-    line-height: 1.1;
+    line-height: 1.15;
   }
 
   /* How a technical drawing names its parts. Reads as a callout,
@@ -285,7 +284,6 @@
 
   .prose h2 {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 108;
     font-weight: 700;
     font-size: 1.5rem;
     letter-spacing: -0.02em;

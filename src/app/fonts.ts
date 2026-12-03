@@ -1,32 +1,28 @@
-import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
-/**
- * Archivo's variable width axis is pushed to 112 in typography.css —
- * that's where the display face gets its engineered feel.
- */
-export const archivo = Archivo({
+export const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-export const plexSans = IBM_Plex_Sans({
+export const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-plex-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
-export const plexMono = IBM_Plex_Mono({
+export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const fontVariables = [
-  archivo.variable,
-  plexSans.variable,
-  plexMono.variable,
+  jakarta.variable,
+  inter.variable,
+  jetbrainsMono.variable,
 ].join(" ");

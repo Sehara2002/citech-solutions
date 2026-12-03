@@ -5,12 +5,15 @@ import { ProcessGrid } from "@/components/sections/process-grid";
 import { ScopeSelector } from "@/components/sections/scope-selector";
 import { Cta } from "@/components/sections/cta";
 import { Marquee } from "@/components/ui/marquee";
+import { WelcomeCurtain } from "@/components/sections/welcome-curtain";
 
 /** Pages compose sections. No layout logic lives here. */
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <WelcomeCurtain>
+        <Hero />
+      </WelcomeCurtain>
       <Marquee />
       <ServicesGrid />
       <FeaturedWork />
