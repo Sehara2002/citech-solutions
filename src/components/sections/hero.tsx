@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/fade-in";
+import { HeroParallax } from "@/components/motion/hero-parallax";
 import { TextSplit } from "@/components/motion/text-split";
 import { Schematic } from "@/components/schematic/schematic";
 import { SITE } from "@/config/site";
@@ -10,26 +11,34 @@ import { SITE } from "@/config/site";
  */
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-0 blueprint opacity-60" aria-hidden />
+    <section className="relative overflow-hidden bg-gradient-to-b from-paper via-paper to-wash/40">
+      <div className="absolute inset-0 blueprint opacity-70" aria-hidden />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-96 w-[44rem] rounded-full bg-signal/6 blur-3xl"
+      />
 
-      <div className="shell relative pt-16 pb-20 md:pt-24 md:pb-28">
-        {/* <p className="annotation mb-10 md:mb-14">
-          {SITE.location} &nbsp;/&nbsp; Est. {SITE.founded}
-        </p> */}
+      <div className="shell relative pt-12 pb-20 md:pt-20 md:pb-28">
+        <FadeIn delay={0.05} y={8} className="mb-8 flex items-center justify-center gap-3">
+          <span className="h-px w-8 bg-signal/50" aria-hidden />
+          <p className="annotation text-signal">
+            {SITE.location} &nbsp;/&nbsp; Software &amp; Applied AI Studio
+          </p>
+          <span className="h-px w-8 bg-signal/50" aria-hidden />
+        </FadeIn>
 
-        <div className="mx-auto max-w-3xl">
+        <HeroParallax className="mx-auto max-w-4xl">
           <Schematic />
-        </div>
+        </HeroParallax>
 
         <div className="mt-12 md:mt-16 grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
           <h1 className="display-xl">
-            <TextSplit text="Drawn before" delay={0.9} />
+            <TextSplit text="Drawn before" delay={0.6} />
             <br />
-            <TextSplit text="it's built." delay={1.05} />
+            <TextSplit text="it's built." delay={0.75} />
           </h1>
 
-          <FadeIn delay={1.4}>
+          <FadeIn delay={1.0}>
             <p className="lede">
               We&apos;re a software and AI studio. Most projects fail in the
               decisions made before anyone writes code, so that&apos;s where we
@@ -45,6 +54,24 @@ export function Hero() {
             </div>
           </FadeIn>
         </div>
+
+        <FadeIn delay={1.15}>
+          <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-line pt-8 md:grid-cols-4">
+            {[
+              ["1 Week", "Fixed-fee architecture & scope"],
+              ["2 Weeks", "Production deploy cycles"],
+              ["Eval-First", "Measured AI before any demo"],
+              ["100% IP", "Clean code & runbook handover"],
+            ].map(([stat, label]) => (
+              <div key={stat}>
+                <dt className="font-display text-lg font-bold tracking-tight text-ink">
+                  {stat}
+                </dt>
+                <dd className="mt-1 text-xs text-graphite">{label}</dd>
+              </div>
+            ))}
+          </dl>
+        </FadeIn>
       </div>
     </section>
   );

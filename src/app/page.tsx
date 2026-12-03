@@ -2,16 +2,20 @@ import { Hero } from "@/components/sections/hero";
 import { ServicesGrid } from "@/components/sections/services-grid";
 import { FeaturedWork } from "@/components/sections/featured-work";
 import { ProcessGrid } from "@/components/sections/process-grid";
+import { ScopeSelector } from "@/components/sections/scope-selector";
 import { Cta } from "@/components/sections/cta";
+import { Marquee } from "@/components/ui/marquee";
 
 /** Pages compose sections. No layout logic lives here. */
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <Marquee />
       <ServicesGrid />
       <FeaturedWork />
-      <ProcessGrid eyebrow="How it goes" title="Four steps, in order, every time." />
+      <ScopeSelector />
+      <ProcessGrid eyebrow="How it goes" title="Four steps, in order, every time." tone="paper" />
       <Cta />
     </>
   );

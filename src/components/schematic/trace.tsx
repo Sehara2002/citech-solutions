@@ -9,20 +9,28 @@ export function Trace({
   stroke,
   delay,
   reduce,
+  strokeWidth = 1.5,
+  opacity = 1,
 }: {
   d: string;
   stroke: string;
   delay: number;
   reduce: boolean | null;
+  strokeWidth?: number;
+  opacity?: number;
 }) {
   return (
     <motion.path
       d={d}
       stroke={stroke}
-      strokeWidth={1.5}
-      initial={{ pathLength: reduce ? 1 : 0 }}
-      animate={{ pathLength: 1 }}
-      transition={{ duration: DURATION.draw, delay, ease: EASE_OUT_EXPO }}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      initial={{ pathLength: reduce ? 1 : 0, opacity }}
+      animate={{ pathLength: 1, opacity }}
+      transition={{
+        pathLength: { duration: DURATION.draw, delay, ease: EASE_OUT_EXPO },
+        opacity: { duration: 0.25 },
+      }}
     />
   );
 }

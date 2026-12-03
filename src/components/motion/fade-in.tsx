@@ -20,10 +20,14 @@ export function FadeIn({ children, delay = 0, y = 16, className }: Props) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{
+        opacity: 0,
+        y: reduce ? 0 : y,
+        filter: reduce ? "none" : "blur(5px)",
+      }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={VIEWPORT}
-      transition={{ duration: 0.7, delay, ease: EASE_OUT_EXPO }}
+      transition={{ duration: 0.75, delay, ease: EASE_OUT_EXPO }}
     >
       {children}
     </motion.div>

@@ -3,6 +3,7 @@ import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { SkipLink } from "@/components/layout/skip-link";
 import { JsonLd } from "@/components/layout/json-ld";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SITE } from "@/config/site";
 import { organizationSchema } from "@/lib/schema";
@@ -29,6 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={fontVariables}>
       <body>
+        <ScrollProgress />
         <SmoothScroll />
         <SkipLink />
         <Nav />
