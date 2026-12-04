@@ -85,6 +85,10 @@ export function ContactForm() {
         We use the details you submit to respond to your inquiry. Read our{" "}
         <Link href="/privacy" className="link">
           Privacy Policy
+        </Link>{" "}
+        and{" "}
+        <Link href="/terms" className="link">
+          Terms of Service
         </Link>
         .
       </p>
