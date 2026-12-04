@@ -110,6 +110,7 @@ export function CmsDashboard({
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("notes");
+  const [searchQuery, setSearchQuery] = useState("");
   const [isPending, startTransition] = useTransition();
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(
     null,
@@ -136,6 +137,45 @@ export function CmsDashboard({
   const [teamDraft, setTeamDraft] = useState<TeamDraft>(() =>
     initialTeam[0] ? { ...initialTeam[0] } : emptyTeamMember(),
   );
+
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const filteredPosts = initialPosts.filter((post) =>
+    [
+      post.title,
+      post.slug,
+      post.summary,
+      post.author,
+      post.publishedAt,
+      post.body,
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(normalizedSearch),
+  );
+  const filteredStudies = initialStudies.filter((study) =>
+    [
+      study.title,
+      study.slug,
+      study.client,
+      study.summary,
+      study.discipline,
+      study.year,
+      study.stack.join(" "),
+      study.outcome,
+      study.body,
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(normalizedSearch),
+  );
+  const filteredTeam = initialTeam.filter((member) =>
+    [member.id, member.name, member.role, member.note]
+      .join(" ")
+      .toLowerCase()
+      .includes(normalizedSearch),
+  );
+  const sectionName =
+    tab === "notes" ? "notes" : tab === "work" ? "case studies" : "team members";
 
   const handleMarkdownUpload = async (
     event: React.ChangeEvent<HTMLInputElement>,
@@ -324,6 +364,7 @@ export function CmsDashboard({
                 type="button"
                 onClick={() => {
                   setTab("notes");
+                  setSearchQuery("");
                   setFeedback(null);
                   setConfirmDelete(false);
                 }}
@@ -339,6 +380,7 @@ export function CmsDashboard({
                 type="button"
                 onClick={() => {
                   setTab("work");
+                  setSearchQuery("");
                   setFeedback(null);
                   setConfirmDelete(false);
                 }}
@@ -354,6 +396,7 @@ export function CmsDashboard({
                 type="button"
                 onClick={() => {
                   setTab("team");
+                  setSearchQuery("");
                   setFeedback(null);
                   setConfirmDelete(false);
                 }}
@@ -425,6 +468,20 @@ export function CmsDashboard({
               </Link>
             </div>
 
+            <div className="border-b border-line p-3">
+              <label htmlFor="cms-section-search" className="sr-only">
+                Search {sectionName}
+              </label>
+              <input
+                id="cms-section-search"
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder={`Search ${sectionName}...`}
+                className="field !py-2 text-sm"
+              />
+            </div>
+
             <div
               data-lenis-prevent
               className="divide-y divide-line max-h-[65vh] overflow-y-auto"
@@ -432,8 +489,12 @@ export function CmsDashboard({
               {tab === "notes" ? (
                 initialPosts.length === 0 ? (
                   <p className="p-4 text-sm text-graphite">No notes yet.</p>
+                ) : filteredPosts.length === 0 ? (
+                  <p className="p-4 text-sm text-graphite">
+                    No notes found for {searchQuery}.
+                  </p>
                 ) : (
-                  initialPosts.map((post) => {
+                  filteredPosts.map((post) => {
                     const active = noteDraft.originalSlug === post.slug;
                     return (
                       <button
@@ -457,8 +518,12 @@ export function CmsDashboard({
               ) : tab === "work" ? (
                 initialStudies.length === 0 ? (
                   <p className="p-4 text-sm text-graphite">No work items yet.</p>
+                ) : filteredStudies.length === 0 ? (
+                  <p className="p-4 text-sm text-graphite">
+                    No case studies found for {searchQuery}.
+                  </p>
                 ) : (
-                  initialStudies.map((study) => {
+                  filteredStudies.map((study) => {
                     const active = workDraft.originalSlug === study.slug;
                     return (
                       <button
@@ -488,8 +553,12 @@ export function CmsDashboard({
                 )
               ) : initialTeam.length === 0 ? (
                 <p className="p-4 text-sm text-graphite">No team members yet.</p>
+              ) : filteredTeam.length === 0 ? (
+                <p className="p-4 text-sm text-graphite">
+                  No team members found for {searchQuery}.
+                </p>
               ) : (
-                initialTeam.map((member) => {
+                filteredTeam.map((member) => {
                   const active = teamDraft.id === member.id;
                   return (
                     <button
