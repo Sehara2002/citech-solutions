@@ -137,6 +137,43 @@ export function CmsDashboard({
     initialTeam[0] ? { ...initialTeam[0] } : emptyTeamMember(),
   );
 
+  const handleMarkdownUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+    target: "note" | "work",
+  ) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) return;
+
+    if (!/\.(md|markdown|mdx)$/i.test(file.name)) {
+      setFeedback({
+        ok: false,
+        text: "Choose a .md, .markdown, or .mdx file.",
+      });
+      return;
+    }
+
+    try {
+      const body = await file.text();
+      if (target === "note") {
+        setNoteDraft((prev) => ({ ...prev, body }));
+      } else {
+        setWorkDraft((prev) => ({ ...prev, body }));
+      }
+      setFeedback({
+        ok: true,
+        text: `${file.name} loaded into the editor. Save to publish your changes.`,
+      });
+    } catch (error) {
+      const detail = error instanceof Error ? ` ${error.message}` : "";
+      setFeedback({
+        ok: false,
+        text: `Could not read ${file.name}.${detail}`,
+      });
+    }
+  };
+
   const selectNote = (post: Post) => {
     setFeedback(null);
     setConfirmDelete(false);
@@ -597,6 +634,23 @@ export function CmsDashboard({
                   <label className="annotation block">
                     Body (Markdown / MDX)
                   </label>
+                  <label
+                    htmlFor="note-markdown-file"
+                    className="annotation mt-4 block"
+                  >
+                    Upload Markdown File
+                  </label>
+                  <input
+                    id="note-markdown-file"
+                    type="file"
+                    accept=".md,.markdown,.mdx"
+                    onChange={(event) => void handleMarkdownUpload(event, "note")}
+                    className="field mt-2"
+                  />
+                  <p className="mt-1 text-xs text-graphite">
+                    Loads the file into the body editor, replacing its current
+                    contents.
+                  </p>
                   <textarea
                     required
                     rows={14}
@@ -829,6 +883,23 @@ export function CmsDashboard({
                   <label className="annotation block">
                     Case Study Body (Markdown / MDX)
                   </label>
+                  <label
+                    htmlFor="work-markdown-file"
+                    className="annotation mt-4 block"
+                  >
+                    Upload Markdown File
+                  </label>
+                  <input
+                    id="work-markdown-file"
+                    type="file"
+                    accept=".md,.markdown,.mdx"
+                    onChange={(event) => void handleMarkdownUpload(event, "work")}
+                    className="field mt-2"
+                  />
+                  <p className="mt-1 text-xs text-graphite">
+                    Loads the file into the body editor, replacing its current
+                    contents.
+                  </p>
                   <textarea
                     required
                     rows={12}

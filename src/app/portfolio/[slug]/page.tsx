@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import { FadeIn } from "@/components/motion/fade-in";
 import { TagList } from "@/components/ui/tag-list";
 import { Section } from "@/components/ui/section";
@@ -117,7 +118,10 @@ export default async function CaseStudyPage({ params }: Params) {
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16 items-start">
           <article className="prose max-w-none">
-            <MDXRemote source={study.body} />
+            <MDXRemote
+              source={study.body}
+              options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+            />
           </article>
 
           <aside className="space-y-6 lg:sticky lg:top-28">
