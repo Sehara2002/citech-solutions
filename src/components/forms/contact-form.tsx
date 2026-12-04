@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 import { submitContact } from "@/lib/contact/action";
 import type { ContactState } from "@/lib/contact/schema";
 import { SERVICES } from "@/data/services";
@@ -81,7 +82,11 @@ export function ContactForm() {
       )}
 
       <p className="text-xs text-graphite">
-        We use the details you submit to respond to your inquiry.
+        We use the details you submit to respond to your inquiry. Read our{" "}
+        <Link href="/privacy" className="link">
+          Privacy Policy
+        </Link>
+        .
       </p>
 
       <SubmitButton label="Start a Project" />
