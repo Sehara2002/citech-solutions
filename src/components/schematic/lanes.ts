@@ -14,27 +14,27 @@ export type Lane = {
 
 export const LANES: Lane[] = [
   {
-    id: "model",
+    id: "software",
     d: "M 200 140 V 82 q 0 -12 12 -12 H 588 q 12 0 12 12 V 140",
-    label: "Model layer",
+    label: "Custom Software",
     labelX: 214,
     labelY: 56,
     duration: "4.2s",
     delay: "0s",
   },
   {
-    id: "app",
+    id: "web",
     d: "M 200 140 H 600",
-    label: "Application",
+    label: "Web & Mobile",
     labelX: 214,
     labelY: 128,
     duration: "3.4s",
     delay: "0.5s",
   },
   {
-    id: "data",
+    id: "ai",
     d: "M 200 140 V 198 q 0 12 12 12 H 588 q 12 0 12 -12 V 140",
-    label: "Data & evals",
+    label: "AI & Automation",
     labelX: 214,
     labelY: 234,
     duration: "4.6s",
@@ -52,4 +52,4 @@ export const JUNCTIONS: Array<[number, number]> = [
 ];
 
 export const SCHEMATIC_LABEL =
-  "A schematic: a brief fans out into a model layer, an application, and data and evaluations, which converge and ship.";
+  "A schematic: an idea fans out into custom software, web and mobile, and AI and automation, which converge and launch.";

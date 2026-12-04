@@ -15,9 +15,9 @@ import {
 } from "./lanes";
 
 const LANE_NOTES: Record<string, string> = {
-  model: "Model layer - Retrieval, structured outputs, and deterministic fallbacks.",
-  app: "Application - Typed Next.js & API interfaces built for clean handover.",
-  data: "Data & evals - Regression suites built before the first demo.",
+  software: "Custom Software - Business systems, databases, and APIs shaped around your workflow.",
+  web: "Web & Mobile - Responsive websites, web applications, dashboards, and mobile apps.",
+  ai: "AI & Automation - Practical chatbots, workflow automation, and data processing.",
 };
 
 /**
@@ -47,7 +47,7 @@ export function Schematic() {
             className="h-2 w-2 rounded-full bg-signal animate-breathe"
           />
           <span className="annotation text-ink/80">
-            System Architecture // Flow
+            Delivery Blueprint // Flow
           </span>
         </div>
         <span className="hidden sm:inline annotation text-signal">
@@ -135,10 +135,10 @@ export function Schematic() {
           fill="var(--color-graphite)"
         >
           <text x={90} y={172} textAnchor="middle">
-            BRIEF
+            IDEA
           </text>
           <text x={690} y={172} textAnchor="middle" fill="var(--color-signal)">
-            SHIPPED
+            LIVE
           </text>
           {LANES.map((lane) => {
             const isHovered = hovered === lane.id;
@@ -164,7 +164,7 @@ export function Schematic() {
         <p className="font-mono text-xs text-graphite">
           {hovered
             ? LANE_NOTES[hovered]
-            : "Every system is scoped, drawn, and evaluated before production."}
+            : "Practical software designed around your workflow, tested, and supported after launch."}
         </p>
       </div>
     </div>
