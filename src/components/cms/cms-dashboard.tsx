@@ -5,15 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Wordmark } from "@/components/layout/wordmark";
 import type { CaseStudy, Post } from "@/lib/content/types";
+import type { TeamMember } from "@/lib/content/team";
 import {
   deleteNoteAction,
+  deleteTeamMemberAction,
   deleteWorkAction,
   logoutCmsAction,
   saveNoteAction,
+  saveTeamMemberAction,
   saveWorkAction,
 } from "@/lib/cms/actions";
 
-type Tab = "notes" | "work";
+type Tab = "notes" | "work" | "team";
 
 type NoteDraft = {
   originalSlug?: string;
@@ -81,12 +84,29 @@ function emptyWork(): WorkDraft {
   };
 }
 
+type TeamDraft = {
+  id?: string;
+  name: string;
+  role: string;
+  note: string;
+};
+
+function emptyTeamMember(): TeamDraft {
+  return {
+    name: "",
+    role: "",
+    note: "",
+  };
+}
+
 export function CmsDashboard({
   initialPosts,
   initialStudies,
+  initialTeam,
 }: {
   initialPosts: Post[];
   initialStudies: CaseStudy[];
+  initialTeam: TeamMember[];
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("notes");
@@ -113,6 +133,10 @@ export function CmsDashboard({
       : emptyWork(),
   );
 
+  const [teamDraft, setTeamDraft] = useState<TeamDraft>(() =>
+    initialTeam[0] ? { ...initialTeam[0] } : emptyTeamMember(),
+  );
+
   const selectNote = (post: Post) => {
     setFeedback(null);
     setConfirmDelete(false);
@@ -130,11 +154,18 @@ export function CmsDashboard({
     });
   };
 
+  const selectTeam = (member: TeamMember) => {
+    setFeedback(null);
+    setConfirmDelete(false);
+    setTeamDraft({ ...member });
+  };
+
   const handleNew = () => {
     setFeedback(null);
     setConfirmDelete(false);
     if (tab === "notes") setNoteDraft(emptyNote());
-    else setWorkDraft(emptyWork());
+    else if (tab === "work") setWorkDraft(emptyWork());
+    else setTeamDraft(emptyTeamMember());
   };
 
   const handleSaveNote = (e: React.FormEvent) => {
@@ -192,20 +223,40 @@ export function CmsDashboard({
     });
   };
 
+  const handleSaveTeam = (e: React.FormEvent) => {
+    e.preventDefault();
+    setFeedback(null);
+    startTransition(async () => {
+      const res = await saveTeamMemberAction(teamDraft);
+      setFeedback({ ok: res.ok, text: res.message });
+      if (res.ok && res.slug) {
+        setTeamDraft((prev) => ({ ...prev, id: res.slug }));
+        router.refresh();
+      }
+    });
+  };
+
   const handleDelete = () => {
-    const slug =
-      tab === "notes" ? noteDraft.originalSlug : workDraft.originalSlug;
-    if (!slug) return;
+    const key =
+      tab === "notes"
+        ? noteDraft.originalSlug
+        : tab === "work"
+          ? workDraft.originalSlug
+          : teamDraft.id;
+    if (!key) return;
     startTransition(async () => {
       const res =
         tab === "notes"
-          ? await deleteNoteAction(slug)
-          : await deleteWorkAction(slug);
+          ? await deleteNoteAction(key)
+          : tab === "work"
+            ? await deleteWorkAction(key)
+            : await deleteTeamMemberAction(key);
       setFeedback({ ok: res.ok, text: res.message });
       setConfirmDelete(false);
       if (res.ok) {
         if (tab === "notes") setNoteDraft(emptyNote());
-        else setWorkDraft(emptyWork());
+        else if (tab === "work") setWorkDraft(emptyWork());
+        else setTeamDraft(emptyTeamMember());
         router.refresh();
       }
     });
@@ -262,6 +313,21 @@ export function CmsDashboard({
               >
                 Work ({initialStudies.length})
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTab("team");
+                  setFeedback(null);
+                  setConfirmDelete(false);
+                }}
+                className={`rounded-sm px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+                  tab === "team"
+                    ? "bg-paper text-ink shadow-xs"
+                    : "text-graphite hover:text-ink"
+                }`}
+              >
+                Team ({initialTeam.length})
+              </button>
             </div>
 
             <button
@@ -269,7 +335,7 @@ export function CmsDashboard({
               onClick={handleNew}
               className="btn btn-ghost !py-2 !px-3.5"
             >
-              + New {tab === "notes" ? "Note" : "Work"}
+              + New {tab === "notes" ? "Note" : tab === "work" ? "Work" : "Member"}
             </button>
 
             <button
@@ -301,10 +367,20 @@ export function CmsDashboard({
           <aside className="rounded-sm border border-line bg-paper overflow-hidden">
             <div className="border-b border-line bg-wash/60 px-4 py-3 flex items-center justify-between">
               <span className="annotation">
-                {tab === "notes" ? "All Notes" : "All Case Studies"}
+                {tab === "notes"
+                  ? "All Notes"
+                  : tab === "work"
+                    ? "All Case Studies"
+                    : "Team Members"}
               </span>
               <Link
-                href={tab === "notes" ? "/blog" : "/portfolio"}
+                href={
+                  tab === "notes"
+                    ? "/blog"
+                    : tab === "work"
+                      ? "/portfolio"
+                      : "/about"
+                }
                 target="_blank"
                 className="font-mono text-[11px] text-signal hover:underline"
               >
@@ -341,32 +417,57 @@ export function CmsDashboard({
                     );
                   })
                 )
-              ) : initialStudies.length === 0 ? (
-                <p className="p-4 text-sm text-graphite">No work items yet.</p>
+              ) : tab === "work" ? (
+                initialStudies.length === 0 ? (
+                  <p className="p-4 text-sm text-graphite">No work items yet.</p>
+                ) : (
+                  initialStudies.map((study) => {
+                    const active = workDraft.originalSlug === study.slug;
+                    return (
+                      <button
+                        key={study.slug}
+                        type="button"
+                        onClick={() => selectWork(study)}
+                        className={`w-full text-left p-4 transition-colors cursor-pointer ${
+                          active ? "bg-wash/80" : "hover:bg-wash/35"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="font-medium text-sm text-ink line-clamp-1">
+                            {study.title}
+                          </p>
+                          {study.featured && (
+                            <span className="shrink-0 rounded-sm bg-signal/10 px-1.5 py-0.5 font-mono text-[10px] text-signal">
+                              Featured
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1 font-mono text-[11px] text-graphite">
+                          {study.year} &middot; {study.discipline}
+                        </p>
+                      </button>
+                    );
+                  })
+                )
+              ) : initialTeam.length === 0 ? (
+                <p className="p-4 text-sm text-graphite">No team members yet.</p>
               ) : (
-                initialStudies.map((study) => {
-                  const active = workDraft.originalSlug === study.slug;
+                initialTeam.map((member) => {
+                  const active = teamDraft.id === member.id;
                   return (
                     <button
-                      key={study.slug}
+                      key={member.id}
                       type="button"
-                      onClick={() => selectWork(study)}
+                      onClick={() => selectTeam(member)}
                       className={`w-full text-left p-4 transition-colors cursor-pointer ${
                         active ? "bg-wash/80" : "hover:bg-wash/35"
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="font-medium text-sm text-ink line-clamp-1">
-                          {study.title}
-                        </p>
-                        {study.featured && (
-                          <span className="shrink-0 rounded-sm bg-signal/10 px-1.5 py-0.5 font-mono text-[10px] text-signal">
-                            Featured
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-1 font-mono text-[11px] text-graphite">
-                        {study.year} &middot; {study.discipline}
+                      <p className="font-medium text-sm text-ink line-clamp-1">
+                        {member.name}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] text-graphite line-clamp-1">
+                        {member.role}
                       </p>
                     </button>
                   );
@@ -561,7 +662,7 @@ export function CmsDashboard({
                   )}
                 </div>
               </form>
-            ) : (
+            ) : tab === "work" ? (
               <form onSubmit={handleSaveWork} className="space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
@@ -787,6 +888,110 @@ export function CmsDashboard({
                           className="annotation text-red-600 hover:underline cursor-pointer"
                         >
                           Delete case study
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </form>
+            ) : (
+              <form onSubmit={handleSaveTeam} className="space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className="annotation block">Name</label>
+                    <input
+                      required
+                      value={teamDraft.name}
+                      onChange={(e) =>
+                        setTeamDraft((prev) => ({
+                          ...prev,
+                          name: e.target.value,
+                        }))
+                      }
+                      className="field mt-2"
+                      placeholder="Sehara Fernando"
+                    />
+                  </div>
+                  <div>
+                    <label className="annotation block">Role</label>
+                    <input
+                      required
+                      value={teamDraft.role}
+                      onChange={(e) =>
+                        setTeamDraft((prev) => ({
+                          ...prev,
+                          role: e.target.value,
+                        }))
+                      }
+                      className="field mt-2"
+                      placeholder="Founder, Engineering"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="annotation block">Bio / Note</label>
+                  <textarea
+                    required
+                    rows={4}
+                    data-lenis-prevent
+                    value={teamDraft.note}
+                    onChange={(e) =>
+                      setTeamDraft((prev) => ({
+                        ...prev,
+                        note: e.target.value,
+                      }))
+                    }
+                    className="field mt-2"
+                    placeholder="One sentence about this person."
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="btn btn-primary"
+                    >
+                      {isPending ? "Saving..." : "Save Member"}
+                    </button>
+                    <Link
+                      href="/about"
+                      target="_blank"
+                      className="btn btn-ghost"
+                    >
+                      View live &nearr;
+                    </Link>
+                  </div>
+
+                  {teamDraft.id && (
+                    <div>
+                      {confirmDelete ? (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={handleDelete}
+                            disabled={isPending}
+                            className="rounded-sm bg-red-600 px-3 py-2 font-mono text-xs uppercase text-white hover:bg-red-700 cursor-pointer"
+                          >
+                            Confirm Delete
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDelete(false)}
+                            className="annotation px-2 py-1 cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDelete(true)}
+                          className="annotation text-red-600 hover:underline cursor-pointer"
+                        >
+                          Delete member
                         </button>
                       )}
                     </div>

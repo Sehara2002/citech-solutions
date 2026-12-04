@@ -7,8 +7,10 @@ import { BeliefsTimeline } from "@/components/sections/beliefs-timeline";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { BELIEFS } from "@/data/beliefs";
-import { TEAM } from "@/data/team";
+import { getTeam } from "@/lib/content/team";
 import { SITE } from "@/config/site";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About",
@@ -36,7 +38,9 @@ const STANDARDS = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const team = await getTeam();
+
   return (
     <>
       <PageHeader eyebrow="About" title="Technology with a practical purpose.">
@@ -125,8 +129,8 @@ export default function AboutPage() {
         </FadeIn>
 
         <Stagger className="mt-10 border-t border-line">
-          {TEAM.map((person) => (
-            <StaggerItem key={person.name}>
+          {team.map((person) => (
+            <StaggerItem key={person.id}>
               <div className="grid gap-2 border-b border-line py-8 md:grid-cols-[1fr_1fr_1.5fr] md:gap-10">
                 <h2 className="display-md">{person.name}</h2>
                 <p className="annotation">{person.role}</p>

@@ -4,6 +4,7 @@ import { CmsLogin } from "@/components/cms/cms-login";
 import { isCmsAuthenticated, isCmsConfigured } from "@/lib/cms/auth";
 import { getCaseStudies } from "@/lib/content/case-studies";
 import { getPosts } from "@/lib/content/posts";
+import { getTeam } from "@/lib/content/team";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,17 @@ export default async function CmsPage() {
     return <CmsLogin configured={isCmsConfigured()} />;
   }
 
-  const [posts, studies] = await Promise.all([getPosts(), getCaseStudies()]);
+  const [posts, studies, team] = await Promise.all([
+    getPosts(),
+    getCaseStudies(),
+    getTeam(),
+  ]);
 
-  return <CmsDashboard initialPosts={posts} initialStudies={studies} />;
+  return (
+    <CmsDashboard
+      initialPosts={posts}
+      initialStudies={studies}
+      initialTeam={team}
+    />
+  );
 }

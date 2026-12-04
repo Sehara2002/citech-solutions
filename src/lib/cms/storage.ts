@@ -107,3 +107,53 @@ export async function deleteCollectionItem(
   const { filePath } = resolveCollectionFile(collection, slug);
   await fs.unlink(filePath);
 }
+
+export type TeamMemberInput = {
+  id?: string;
+  name: string;
+  role: string;
+  note: string;
+};
+
+const TEAM_FILE = path.join(CONTENT_ROOT, "team.json");
+
+async function readTeamFile(): Promise<Array<Required<TeamMemberInput>>> {
+  try {
+    const raw = await fs.readFile(TEAM_FILE, "utf8");
+    const parsed = JSON.parse(raw) as Array<Required<TeamMemberInput>>;
+    if (Array.isArray(parsed)) return parsed;
+  } catch {
+    // Initialize fresh if missing
+  }
+  return [];
+}
+
+export async function saveTeamMember(input: TeamMemberInput): Promise<string> {
+  await fs.mkdir(CONTENT_ROOT, { recursive: true });
+  const list = await readTeamFile();
+  const id = input.id ? sanitizeSlug(input.id) : sanitizeSlug(input.name);
+  const existingIndex = list.findIndex((item) => item.id === id);
+
+  const record = {
+    id,
+    name: input.name.trim(),
+    role: input.role.trim(),
+    note: input.note.trim(),
+  };
+
+  if (existingIndex >= 0) {
+    list[existingIndex] = record;
+  } else {
+    list.push(record);
+  }
+
+  await fs.writeFile(TEAM_FILE, JSON.stringify(list, null, 2) + "\n", "utf8");
+  return id;
+}
+
+export async function deleteTeamMember(id: string): Promise<void> {
+  const safeId = sanitizeSlug(id);
+  const list = await readTeamFile();
+  const next = list.filter((item) => item.id !== safeId);
+  await fs.writeFile(TEAM_FILE, JSON.stringify(next, null, 2) + "\n", "utf8");
+}

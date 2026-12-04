@@ -11,7 +11,9 @@ import {
 } from "./auth";
 import {
   deleteCollectionItem,
+  deleteTeamMember,
   saveNote,
+  saveTeamMember,
   saveWork,
 } from "./storage";
 
@@ -179,6 +181,60 @@ export async function deleteWorkAction(slug: string): Promise<ActionResult> {
     return {
       ok: false,
       message: err instanceof Error ? err.message : "Failed to delete case study.",
+    };
+  }
+}
+
+const teamSchema = z.object({
+  id: z.string().optional(),
+  name: z.string().min(2, "Name is required.").max(100),
+  role: z.string().min(2, "Role is required.").max(100),
+  note: z.string().min(5, "Bio / note is required.").max(500),
+});
+
+export async function saveTeamMemberAction(
+  payload: z.infer<typeof teamSchema>,
+): Promise<ActionResult> {
+  if (!(await isCmsAuthenticated())) {
+    return { ok: false, message: "Unauthorized. Please sign in again." };
+  }
+
+  const parsed = teamSchema.safeParse(payload);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      message: parsed.error.issues[0]?.message ?? "Invalid team member fields.",
+    };
+  }
+
+  try {
+    const id = await saveTeamMember(parsed.data);
+    revalidatePath("/about");
+    revalidatePath("/citech-cms-auth-26");
+    return { ok: true, message: "Team member saved.", slug: id };
+  } catch (err) {
+    return {
+      ok: false,
+      message: err instanceof Error ? err.message : "Failed to save team member.",
+    };
+  }
+}
+
+export async function deleteTeamMemberAction(id: string): Promise<ActionResult> {
+  if (!(await isCmsAuthenticated())) {
+    return { ok: false, message: "Unauthorized." };
+  }
+
+  try {
+    await deleteTeamMember(id);
+    revalidatePath("/about");
+    revalidatePath("/citech-cms-auth-26");
+    return { ok: true, message: "Team member deleted." };
+  } catch (err) {
+    return {
+      ok: false,
+      message:
+        err instanceof Error ? err.message : "Failed to delete team member.",
     };
   }
 }
