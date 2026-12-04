@@ -23,6 +23,10 @@ export function Nav() {
     };
   }, [open]);
 
+  if (pathname.startsWith("/citech-cms-auth-26")) {
+    return null;
+  }
+
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${

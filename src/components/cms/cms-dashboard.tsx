@@ -1,0 +1,803 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Wordmark } from "@/components/layout/wordmark";
+import type { CaseStudy, Post } from "@/lib/content/types";
+import {
+  deleteNoteAction,
+  deleteWorkAction,
+  logoutCmsAction,
+  saveNoteAction,
+  saveWorkAction,
+} from "@/lib/cms/actions";
+
+type Tab = "notes" | "work";
+
+type NoteDraft = {
+  originalSlug?: string;
+  slug: string;
+  title: string;
+  summary: string;
+  author: string;
+  readingMinutes: number;
+  publishedAt: string;
+  body: string;
+};
+
+type WorkDraft = {
+  originalSlug?: string;
+  slug: string;
+  title: string;
+  client: string;
+  summary: string;
+  discipline: string;
+  year: string;
+  stackText: string;
+  outcome: string;
+  publishedAt: string;
+  featured: boolean;
+  body: string;
+};
+
+function toSlug(text: string): string {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function todayIso(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function emptyNote(): NoteDraft {
+  return {
+    slug: "",
+    title: "",
+    summary: "",
+    author: "CITECH Team",
+    readingMinutes: 4,
+    publishedAt: todayIso(),
+    body: "## Overview\n\nWrite your note here in Markdown/MDX.\n",
+  };
+}
+
+function emptyWork(): WorkDraft {
+  return {
+    slug: "",
+    title: "",
+    client: "",
+    summary: "",
+    discipline: "Software",
+    year: String(new Date().getFullYear()),
+    stackText: "Next.js, TypeScript, Postgres",
+    outcome: "",
+    publishedAt: todayIso(),
+    featured: true,
+    body: "## The problem\n\nDescribe the context and constraints.\n\n## What we built\n\nDescribe the architecture and outcome.\n",
+  };
+}
+
+export function CmsDashboard({
+  initialPosts,
+  initialStudies,
+}: {
+  initialPosts: Post[];
+  initialStudies: CaseStudy[];
+}) {
+  const router = useRouter();
+  const [tab, setTab] = useState<Tab>("notes");
+  const [isPending, startTransition] = useTransition();
+  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(
+    null,
+  );
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const [noteDraft, setNoteDraft] = useState<NoteDraft>(() =>
+    initialPosts[0]
+      ? { ...initialPosts[0], originalSlug: initialPosts[0].slug }
+      : emptyNote(),
+  );
+
+  const [workDraft, setWorkDraft] = useState<WorkDraft>(() =>
+    initialStudies[0]
+      ? {
+          ...initialStudies[0],
+          originalSlug: initialStudies[0].slug,
+          stackText: initialStudies[0].stack.join(", "),
+          featured: Boolean(initialStudies[0].featured),
+        }
+      : emptyWork(),
+  );
+
+  const selectNote = (post: Post) => {
+    setFeedback(null);
+    setConfirmDelete(false);
+    setNoteDraft({ ...post, originalSlug: post.slug });
+  };
+
+  const selectWork = (study: CaseStudy) => {
+    setFeedback(null);
+    setConfirmDelete(false);
+    setWorkDraft({
+      ...study,
+      originalSlug: study.slug,
+      stackText: study.stack.join(", "),
+      featured: Boolean(study.featured),
+    });
+  };
+
+  const handleNew = () => {
+    setFeedback(null);
+    setConfirmDelete(false);
+    if (tab === "notes") setNoteDraft(emptyNote());
+    else setWorkDraft(emptyWork());
+  };
+
+  const handleSaveNote = (e: React.FormEvent) => {
+    e.preventDefault();
+    setFeedback(null);
+    startTransition(async () => {
+      const res = await saveNoteAction({
+        ...noteDraft,
+        slug: noteDraft.slug || toSlug(noteDraft.title),
+      });
+      setFeedback({ ok: res.ok, text: res.message });
+      if (res.ok && res.slug) {
+        setNoteDraft((prev) => ({
+          ...prev,
+          slug: res.slug!,
+          originalSlug: res.slug!,
+        }));
+        router.refresh();
+      }
+    });
+  };
+
+  const handleSaveWork = (e: React.FormEvent) => {
+    e.preventDefault();
+    setFeedback(null);
+    const stack = workDraft.stackText
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    startTransition(async () => {
+      const res = await saveWorkAction({
+        slug: workDraft.slug || toSlug(workDraft.title),
+        originalSlug: workDraft.originalSlug,
+        title: workDraft.title,
+        client: workDraft.client,
+        summary: workDraft.summary,
+        discipline: workDraft.discipline,
+        year: workDraft.year,
+        stack,
+        outcome: workDraft.outcome,
+        publishedAt: workDraft.publishedAt,
+        featured: workDraft.featured,
+        body: workDraft.body,
+      });
+      setFeedback({ ok: res.ok, text: res.message });
+      if (res.ok && res.slug) {
+        setWorkDraft((prev) => ({
+          ...prev,
+          slug: res.slug!,
+          originalSlug: res.slug!,
+        }));
+        router.refresh();
+      }
+    });
+  };
+
+  const handleDelete = () => {
+    const slug =
+      tab === "notes" ? noteDraft.originalSlug : workDraft.originalSlug;
+    if (!slug) return;
+    startTransition(async () => {
+      const res =
+        tab === "notes"
+          ? await deleteNoteAction(slug)
+          : await deleteWorkAction(slug);
+      setFeedback({ ok: res.ok, text: res.message });
+      setConfirmDelete(false);
+      if (res.ok) {
+        if (tab === "notes") setNoteDraft(emptyNote());
+        else setWorkDraft(emptyWork());
+        router.refresh();
+      }
+    });
+  };
+
+  const handleLogout = () => {
+    startTransition(async () => {
+      await logoutCmsAction();
+      router.refresh();
+    });
+  };
+
+  return (
+    <>
+      {/* Dedicated CMS sticky header replacing the main site navbar */}
+      <header className="sticky top-0 z-50 bg-paper/90 backdrop-blur-lg shadow-[0_1px_0_var(--color-line)]">
+        <div className="shell flex flex-wrap items-center justify-between gap-4 py-3 md:h-20 md:py-0">
+          <div className="flex items-center gap-3">
+            <Wordmark />
+            <span className="rounded-sm border border-signal/25 bg-wash px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-signal">
+              CMS
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex rounded-sm border border-line bg-wash/60 p-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setTab("notes");
+                  setFeedback(null);
+                  setConfirmDelete(false);
+                }}
+                className={`rounded-sm px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+                  tab === "notes"
+                    ? "bg-paper text-ink shadow-xs"
+                    : "text-graphite hover:text-ink"
+                }`}
+              >
+                Notes ({initialPosts.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setTab("work");
+                  setFeedback(null);
+                  setConfirmDelete(false);
+                }}
+                className={`rounded-sm px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+                  tab === "work"
+                    ? "bg-paper text-ink shadow-xs"
+                    : "text-graphite hover:text-ink"
+                }`}
+              >
+                Work ({initialStudies.length})
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNew}
+              className="btn btn-ghost !py-2 !px-3.5"
+            >
+              + New {tab === "notes" ? "Note" : "Work"}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={isPending}
+              className="btn btn-ghost !py-2 !px-3.5"
+            >
+              Sign out
+            </button>
+
+            <Link
+              href="/"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary !py-2 !px-4"
+            >
+              View Main Site &nearr;
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <section className="relative py-8 md:py-10">
+        <div className="shell">
+          {/* Main 2-column workspace */}
+          <div className="grid gap-8 lg:grid-cols-[300px_1fr] items-start">
+          {/* Sidebar list */}
+          <aside className="rounded-sm border border-line bg-paper overflow-hidden">
+            <div className="border-b border-line bg-wash/60 px-4 py-3 flex items-center justify-between">
+              <span className="annotation">
+                {tab === "notes" ? "All Notes" : "All Case Studies"}
+              </span>
+              <Link
+                href={tab === "notes" ? "/blog" : "/portfolio"}
+                target="_blank"
+                className="font-mono text-[11px] text-signal hover:underline"
+              >
+                View public &nearr;
+              </Link>
+            </div>
+
+            <div
+              data-lenis-prevent
+              className="divide-y divide-line max-h-[65vh] overflow-y-auto"
+            >
+              {tab === "notes" ? (
+                initialPosts.length === 0 ? (
+                  <p className="p-4 text-sm text-graphite">No notes yet.</p>
+                ) : (
+                  initialPosts.map((post) => {
+                    const active = noteDraft.originalSlug === post.slug;
+                    return (
+                      <button
+                        key={post.slug}
+                        type="button"
+                        onClick={() => selectNote(post)}
+                        className={`w-full text-left p-4 transition-colors cursor-pointer ${
+                          active ? "bg-wash/80" : "hover:bg-wash/35"
+                        }`}
+                      >
+                        <p className="font-medium text-sm text-ink line-clamp-1">
+                          {post.title}
+                        </p>
+                        <p className="mt-1 font-mono text-[11px] text-graphite">
+                          {post.publishedAt} &middot; {post.readingMinutes}m
+                        </p>
+                      </button>
+                    );
+                  })
+                )
+              ) : initialStudies.length === 0 ? (
+                <p className="p-4 text-sm text-graphite">No work items yet.</p>
+              ) : (
+                initialStudies.map((study) => {
+                  const active = workDraft.originalSlug === study.slug;
+                  return (
+                    <button
+                      key={study.slug}
+                      type="button"
+                      onClick={() => selectWork(study)}
+                      className={`w-full text-left p-4 transition-colors cursor-pointer ${
+                        active ? "bg-wash/80" : "hover:bg-wash/35"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-medium text-sm text-ink line-clamp-1">
+                          {study.title}
+                        </p>
+                        {study.featured && (
+                          <span className="shrink-0 rounded-sm bg-signal/10 px-1.5 py-0.5 font-mono text-[10px] text-signal">
+                            Featured
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 font-mono text-[11px] text-graphite">
+                        {study.year} &middot; {study.discipline}
+                      </p>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </aside>
+
+          {/* Editor panel */}
+          <div className="rounded-sm border border-line bg-paper p-6 md:p-8 shadow-[0_14px_40px_-24px_rgba(6,24,46,0.12)]">
+            {feedback && (
+              <div
+                className={`mb-6 rounded-sm border px-4 py-3 text-sm ${
+                  feedback.ok
+                    ? "border-signal/30 bg-wash text-ink"
+                    : "border-red-300 bg-red-50 text-red-900"
+                }`}
+              >
+                {feedback.text}
+              </div>
+            )}
+
+            {tab === "notes" ? (
+              <form onSubmit={handleSaveNote} className="space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className="annotation block">Title</label>
+                    <input
+                      required
+                      value={noteDraft.title}
+                      onChange={(e) => {
+                        const title = e.target.value;
+                        setNoteDraft((prev) => ({
+                          ...prev,
+                          title,
+                          slug: prev.originalSlug ? prev.slug : toSlug(title),
+                        }));
+                      }}
+                      className="field mt-2"
+                      placeholder="Build the eval before the demo"
+                    />
+                  </div>
+                  <div>
+                    <label className="annotation block">Slug (URL)</label>
+                    <input
+                      required
+                      value={noteDraft.slug}
+                      onChange={(e) =>
+                        setNoteDraft((prev) => ({
+                          ...prev,
+                          slug: toSlug(e.target.value),
+                        }))
+                      }
+                      className="field mt-2 font-mono text-xs"
+                      placeholder="evals-before-demo"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="annotation block">Summary</label>
+                  <textarea
+                    required
+                    rows={2}
+                    value={noteDraft.summary}
+                    onChange={(e) =>
+                      setNoteDraft((prev) => ({
+                        ...prev,
+                        summary: e.target.value,
+                      }))
+                    }
+                    className="field mt-2"
+                    placeholder="Concise one-sentence summary..."
+                  />
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-3">
+                  <div>
+                    <label className="annotation block">Author</label>
+                    <input
+                      required
+                      value={noteDraft.author}
+                      onChange={(e) =>
+                        setNoteDraft((prev) => ({
+                          ...prev,
+                          author: e.target.value,
+                        }))
+                      }
+                      className="field mt-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="annotation block">Reading Minutes</label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={120}
+                      required
+                      value={noteDraft.readingMinutes}
+                      onChange={(e) =>
+                        setNoteDraft((prev) => ({
+                          ...prev,
+                          readingMinutes: Number(e.target.value),
+                        }))
+                      }
+                      className="field mt-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="annotation block">Published Date</label>
+                    <input
+                      type="date"
+                      required
+                      value={noteDraft.publishedAt}
+                      onChange={(e) =>
+                        setNoteDraft((prev) => ({
+                          ...prev,
+                          publishedAt: e.target.value,
+                        }))
+                      }
+                      className="field mt-2"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="annotation block">
+                    Body (Markdown / MDX)
+                  </label>
+                  <textarea
+                    required
+                    rows={14}
+                    data-lenis-prevent
+                    value={noteDraft.body}
+                    onChange={(e) =>
+                      setNoteDraft((prev) => ({ ...prev, body: e.target.value }))
+                    }
+                    className="field mt-2 font-mono text-xs leading-relaxed"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="btn btn-primary"
+                    >
+                      {isPending ? "Saving..." : "Save Note"}
+                    </button>
+                    {noteDraft.originalSlug && (
+                      <Link
+                        href={`/blog/${noteDraft.originalSlug}`}
+                        target="_blank"
+                        className="btn btn-ghost"
+                      >
+                        View live &nearr;
+                      </Link>
+                    )}
+                  </div>
+
+                  {noteDraft.originalSlug && (
+                    <div>
+                      {confirmDelete ? (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={handleDelete}
+                            disabled={isPending}
+                            className="rounded-sm bg-red-600 px-3 py-2 font-mono text-xs uppercase text-white hover:bg-red-700 cursor-pointer"
+                          >
+                            Confirm Delete
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDelete(false)}
+                            className="annotation px-2 py-1 cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDelete(true)}
+                          className="annotation text-red-600 hover:underline cursor-pointer"
+                        >
+                          Delete note
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </form>
+            ) : (
+              <form onSubmit={handleSaveWork} className="space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className="annotation block">Project Title</label>
+                    <input
+                      required
+                      value={workDraft.title}
+                      onChange={(e) => {
+                        const title = e.target.value;
+                        setWorkDraft((prev) => ({
+                          ...prev,
+                          title,
+                          slug: prev.originalSlug ? prev.slug : toSlug(title),
+                        }));
+                      }}
+                      className="field mt-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="annotation block">Slug (URL)</label>
+                    <input
+                      required
+                      value={workDraft.slug}
+                      onChange={(e) =>
+                        setWorkDraft((prev) => ({
+                          ...prev,
+                          slug: toSlug(e.target.value),
+                        }))
+                      }
+                      className="field mt-2 font-mono text-xs"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-3">
+                  <div>
+                    <label className="annotation block">Client</label>
+                    <input
+                      required
+                      value={workDraft.client}
+                      onChange={(e) =>
+                        setWorkDraft((prev) => ({
+                          ...prev,
+                          client: e.target.value,
+                        }))
+                      }
+                      className="field mt-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="annotation block">Discipline</label>
+                    <input
+                      required
+                      value={workDraft.discipline}
+                      onChange={(e) =>
+                        setWorkDraft((prev) => ({
+                          ...prev,
+                          discipline: e.target.value,
+                        }))
+                      }
+                      className="field mt-2"
+                      placeholder="Software / AI / Software + AI"
+                    />
+                  </div>
+                  <div>
+                    <label className="annotation block">Year</label>
+                    <input
+                      required
+                      value={workDraft.year}
+                      onChange={(e) =>
+                        setWorkDraft((prev) => ({
+                          ...prev,
+                          year: e.target.value,
+                        }))
+                      }
+                      className="field mt-2"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="annotation block">Summary</label>
+                  <textarea
+                    required
+                    rows={2}
+                    value={workDraft.summary}
+                    onChange={(e) =>
+                      setWorkDraft((prev) => ({
+                        ...prev,
+                        summary: e.target.value,
+                      }))
+                    }
+                    className="field mt-2"
+                  />
+                </div>
+
+                <div>
+                  <label className="annotation block">Outcome</label>
+                  <input
+                    required
+                    value={workDraft.outcome}
+                    onChange={(e) =>
+                      setWorkDraft((prev) => ({
+                        ...prev,
+                        outcome: e.target.value,
+                      }))
+                    }
+                    className="field mt-2"
+                  />
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label className="annotation block">
+                      Stack (comma-separated)
+                    </label>
+                    <input
+                      required
+                      value={workDraft.stackText}
+                      onChange={(e) =>
+                        setWorkDraft((prev) => ({
+                          ...prev,
+                          stackText: e.target.value,
+                        }))
+                      }
+                      className="field mt-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="annotation block">Published Date</label>
+                    <input
+                      type="date"
+                      required
+                      value={workDraft.publishedAt}
+                      onChange={(e) =>
+                        setWorkDraft((prev) => ({
+                          ...prev,
+                          publishedAt: e.target.value,
+                        }))
+                      }
+                      className="field mt-2"
+                    />
+                  </div>
+                </div>
+
+                <label className="inline-flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={workDraft.featured}
+                    onChange={(e) =>
+                      setWorkDraft((prev) => ({
+                        ...prev,
+                        featured: e.target.checked,
+                      }))
+                    }
+                    className="h-4 w-4 accent-signal"
+                  />
+                  <span className="annotation text-ink">
+                    Feature on Home Page
+                  </span>
+                </label>
+
+                <div>
+                  <label className="annotation block">
+                    Case Study Body (Markdown / MDX)
+                  </label>
+                  <textarea
+                    required
+                    rows={12}
+                    data-lenis-prevent
+                    value={workDraft.body}
+                    onChange={(e) =>
+                      setWorkDraft((prev) => ({ ...prev, body: e.target.value }))
+                    }
+                    className="field mt-2 font-mono text-xs leading-relaxed"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="btn btn-primary"
+                    >
+                      {isPending ? "Saving..." : "Save Case Study"}
+                    </button>
+                    {workDraft.originalSlug && (
+                      <Link
+                        href={`/portfolio/${workDraft.originalSlug}`}
+                        target="_blank"
+                        className="btn btn-ghost"
+                      >
+                        View live &nearr;
+                      </Link>
+                    )}
+                  </div>
+
+                  {workDraft.originalSlug && (
+                    <div>
+                      {confirmDelete ? (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={handleDelete}
+                            disabled={isPending}
+                            className="rounded-sm bg-red-600 px-3 py-2 font-mono text-xs uppercase text-white hover:bg-red-700 cursor-pointer"
+                          >
+                            Confirm Delete
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDelete(false)}
+                            className="annotation px-2 py-1 cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDelete(true)}
+                          className="annotation text-red-600 hover:underline cursor-pointer"
+                        >
+                          Delete case study
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+    </>
+  );
+}

@@ -7,6 +7,8 @@ import { Cta } from "@/components/sections/cta";
 import { Marquee } from "@/components/ui/marquee";
 import { WelcomeCurtain } from "@/components/sections/welcome-curtain";
 
+export const dynamic = "force-dynamic";
+
 /** Pages compose sections. No layout logic lives here. */
 export default function HomePage() {
   return (

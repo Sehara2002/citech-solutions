@@ -9,6 +9,8 @@ import { getPost, getPosts } from "@/lib/content/posts";
 import { formatDate } from "@/lib/format";
 import { articleSchema } from "@/lib/schema";
 
+export const dynamic = "force-dynamic";
+
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {

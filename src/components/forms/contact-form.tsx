@@ -61,6 +61,7 @@ export function ContactForm() {
           name="message"
           rows={6}
           required
+          data-lenis-prevent
           className="field mt-2 resize-y"
           placeholder="The problem, who it's for, and any deadline you're working to."
         />

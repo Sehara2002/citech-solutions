@@ -8,6 +8,8 @@ import { Section } from "@/components/ui/section";
 import { getCaseStudies, getCaseStudy } from "@/lib/content/case-studies";
 import { formatDate } from "@/lib/format";
 
+export const dynamic = "force-dynamic";
+
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
