@@ -98,7 +98,7 @@ export function WelcomeCurtain({ children }: { children: ReactNode }) {
           </h2>
 
           <p className="mt-5 max-w-md text-sm sm:text-base text-graphite">
-            Software and applied AI systems, drawn before they&apos;re built.
+            Transforming Ideas into Digital Solutions.
           </p>
 
           <button
