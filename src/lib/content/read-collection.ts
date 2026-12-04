@@ -6,7 +6,7 @@ const ROOT = path.join(process.cwd(), "src", "content");
 
 /**
  * Reads one MDX directory into plain objects. The only place the
- * filesystem is touched — swap this for a DB client and the collection
+ * filesystem is touched - swap this for a DB client and the collection
  * modules above it don't change.
  */
 export async function readCollection<T>(dir: string): Promise<T[]> {

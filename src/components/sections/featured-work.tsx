@@ -15,8 +15,8 @@ export async function FeaturedWork() {
       <FadeIn>
         <div className="flex items-end justify-between gap-6">
           <div>
-            <p className="annotation">Selected work</p>
-            <h2 className="display-lg mt-4">Things that shipped.</h2>
+            <p className="annotation">Our Work</p>
+            <h2 className="display-lg mt-4">Selected projects.</h2>
           </div>
           <Link href="/portfolio" className="link annotation shrink-0">
             All work

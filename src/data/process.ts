@@ -1,32 +1,24 @@
 export type Phase = { step: string; title: string; detail: string };
 
-/**
- * A real sequence, so it gets numbers. Nothing else on the site does —
- * numbering something that isn't ordered is decoration.
- */
 export const PROCESS: Phase[] = [
   {
     step: "01",
-    title: "Scope",
-    detail:
-      "A week, fixed fee. We map the problem, the constraints, and what success actually looks like. You leave with a written plan whether or not you hire us.",
+    title: "Understand",
+    detail: "We learn about your business, goals and requirements.",
   },
   {
     step: "02",
-    title: "Draw",
-    detail:
-      "Architecture, data model, interfaces. Decisions get made on paper where they're cheap to change, and written down where you can argue with them.",
+    title: "Plan and Design",
+    detail: "We agree on the scope and design the solution.",
   },
   {
     step: "03",
-    title: "Build",
-    detail:
-      "Two-week cycles, deployed at the end of each one. You see working software throughout, not a demo at the finish line.",
+    title: "Build and Test",
+    detail: "We develop it and check that it works as intended.",
   },
   {
     step: "04",
-    title: "Hand over",
-    detail:
-      "Documentation, runbooks, and a session with your team. The goal is that you don't need us. If you want us anyway, that's a different contract.",
+    title: "Launch and Support",
+    detail: "We help you go live and discuss ongoing support.",
   },
 ];

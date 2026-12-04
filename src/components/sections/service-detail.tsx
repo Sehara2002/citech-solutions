@@ -23,7 +23,7 @@ export function ServiceDetail({
 
         <div>
           <FadeIn delay={0.1}>
-            <p className="lede">{service.summary}</p>
+            <p className="lede">{service.detailSummary}</p>
           </FadeIn>
 
           <Stagger className="mt-8 border-t border-line">

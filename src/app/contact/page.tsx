@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/contact-form";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Section } from "@/components/ui/section";
-import { SITE } from "@/config/site";
+import { SITE, SOCIALS } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Tell us what you're building. ${SITE.name} replies within one working day.`,
+  description: `Let's talk about your project. ${SITE.name} replies within one working day.`,
 };
 
 const DIRECT: Array<{ label: string; value: string; href?: string }> = [
@@ -16,8 +16,12 @@ const DIRECT: Array<{ label: string; value: string; href?: string }> = [
     value: SITE.phone,
     href: `tel:${SITE.phone.replace(/\s/g, "")}`,
   },
-  { label: "Where", value: SITE.location },
-  { label: "Hours", value: SITE.hours },
+  { label: "Address", value: SITE.location },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/company/citech",
+    href: SOCIALS.linkedin,
+  },
 ];
 
 export default function ContactPage() {
@@ -26,15 +30,15 @@ export default function ContactPage() {
       <FadeIn>
         <p className="annotation">Contact</p>
         <h1 className="display-xl mt-6 max-w-3xl">
-          Tell us what you&apos;re building.
+          Let&apos;s talk about your project.
         </h1>
       </FadeIn>
 
       <div className="mt-14 grid gap-14 md:grid-cols-[1fr_1.4fr] md:gap-20 overflow-hidden">
         <FadeIn delay={0.1} x={-24} y={0}>
           <p className="lede">
-            Send the shape of the problem. We&apos;ll come back within one
-            working day with either a question or a plan.
+            Send us the details of what you&apos;re looking to build. We&apos;ll
+            reply within one working day.
           </p>
 
           <dl className="mt-10 border-t border-line">

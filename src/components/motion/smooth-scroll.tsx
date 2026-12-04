@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 
 /**
- * Off entirely for prefers-reduced-motion, and off on touch — native
+ * Off entirely for prefers-reduced-motion, and off on touch - native
  * momentum beats anything we'd fake.
  */
 export function SmoothScroll() {

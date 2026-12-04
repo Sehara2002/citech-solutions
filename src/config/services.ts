@@ -8,7 +8,7 @@ export type Service = {
 
 /**
  * Two tracks, stated plainly. Clients self-select here, so the split has
- * to be legible in one read — no invented sub-brands.
+ * to be legible in one read - no invented sub-brands.
  */
 export const SERVICES: Service[] = [
   {

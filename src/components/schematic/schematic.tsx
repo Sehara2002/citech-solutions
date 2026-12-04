@@ -15,9 +15,9 @@ import {
 } from "./lanes";
 
 const LANE_NOTES: Record<string, string> = {
-  model: "Model layer — Retrieval, structured outputs, and deterministic fallbacks.",
-  app: "Application — Typed Next.js & API interfaces built for clean handover.",
-  data: "Data & evals — Regression suites built before the first demo.",
+  model: "Model layer - Retrieval, structured outputs, and deterministic fallbacks.",
+  app: "Application - Typed Next.js & API interfaces built for clean handover.",
+  data: "Data & evals - Regression suites built before the first demo.",
 };
 
 /**

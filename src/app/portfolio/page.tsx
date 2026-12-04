@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Case studies from software and AI projects — what the problem was, what we built, and what it did.",
+    "Case studies from software and AI projects - what the problem was, what we built, and what it did.",
 };
 
 export default async function PortfolioPage() {

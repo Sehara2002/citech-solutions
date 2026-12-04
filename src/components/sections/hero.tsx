@@ -22,7 +22,7 @@ export function Hero() {
         <FadeIn delay={0.05} y={8} className="mb-5 flex items-center justify-center gap-3">
           <span className="h-px w-8 bg-signal/50" aria-hidden />
           <p className="annotation text-signal">
-            {SITE.location} &nbsp;/&nbsp; Software &amp; Applied AI Studio
+            {SITE.tagline}
           </p>
           <span className="h-px w-8 bg-signal/50" aria-hidden />
         </FadeIn>
@@ -32,24 +32,23 @@ export function Hero() {
         </HeroParallax>
 
         <div className="mt-8 md:mt-10 grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-end">
-          <h1 className="display-xl !text-[clamp(2.4rem,5.5vw,4.5rem)]">
-            <TextSplit text="Drawn before" delay={0.6} />
+          <h1 className="display-xl !text-[clamp(2.1rem,4.4vw,3.75rem)]">
+            <TextSplit text="Custom software, web and mobile apps" delay={0.6} />
             <br />
-            <TextSplit text="it's built." delay={0.75} />
+            <TextSplit text="built around your business." delay={0.75} />
           </h1>
 
           <FadeIn delay={1.0}>
             <p className="lede !text-base md:!text-lg">
-              We&apos;re a software and AI studio. Most projects fail in the
-              decisions made before anyone writes code, so that&apos;s where we
-              start.
+              CITECH Software Solutions designs and develops practical software
+              that simplifies daily work and supports growth.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/contact" className="btn btn-primary">
-                Start a project
+                Start a Project
               </Link>
               <Link href="/portfolio" className="btn btn-ghost">
-                See the work
+                Our Work
               </Link>
             </div>
           </FadeIn>
@@ -58,10 +57,10 @@ export function Hero() {
         <FadeIn delay={1.15}>
           <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-line pt-6 md:grid-cols-4">
             {[
-              ["1 Week", "Fixed-fee architecture & scope"],
-              ["2 Weeks", "Production deploy cycles"],
-              ["Eval-First", "Measured AI before any demo"],
-              ["100% IP", "Clean code & runbook handover"],
+              ["Understand", "Goals, workflows & requirements"],
+              ["Plan & Design", "Agreed scope & clean architecture"],
+              ["Build & Test", "Developed & verified thoroughly"],
+              ["Launch & Support", "Smooth go-live & ongoing care"],
             ].map(([stat, label]) => (
               <div key={stat}>
                 <dt className="font-display text-lg font-bold tracking-tight text-ink">

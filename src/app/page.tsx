@@ -20,7 +20,7 @@ export default function HomePage() {
       <ServicesGrid />
       <FeaturedWork />
       <ScopeSelector />
-      <ProcessGrid eyebrow="How it goes" title="Four steps, in order, every time." tone="paper" />
+      <ProcessGrid eyebrow="How We Work" title="Four steps, from idea to launch." tone="paper" />
       <Cta />
     </>
   );

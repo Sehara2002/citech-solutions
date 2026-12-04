@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { submitContact } from "@/lib/contact/action";
 import type { ContactState } from "@/lib/contact/schema";
-import { BUDGETS } from "@/data/budgets";
+import { SERVICES } from "@/data/services";
 import { ContactSuccess } from "./contact-success";
 import { Field } from "./field";
 import { Honeypot } from "./honeypot";
@@ -35,25 +35,30 @@ export function ContactForm() {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field name="company" label="Company" optional>
-          <input id="company" name="company" className="field mt-2" />
+        <Field name="phone" label="Phone" optional>
+          <input id="phone" name="phone" type="tel" className="field mt-2" />
         </Field>
 
-        <Field name="budget" label="Budget">
-          <select id="budget" name="budget" className="field mt-2" defaultValue="">
-            <option value="">Select a range</option>
-            {BUDGETS.map((budget) => (
-              <option key={budget} value={budget}>
-                {budget}
-              </option>
-            ))}
-          </select>
+        <Field name="company" label="Organization" optional>
+          <input id="company" name="company" className="field mt-2" />
         </Field>
       </div>
 
+      <Field name="service" label="Service">
+        <select id="service" name="service" className="field mt-2" defaultValue="">
+          <option value="">Select a service</option>
+          {SERVICES.map((service) => (
+            <option key={service.id} value={service.title}>
+              {service.title}
+            </option>
+          ))}
+          <option value="Not sure yet">Not sure yet</option>
+        </select>
+      </Field>
+
       <Field
         name="message"
-        label="What are you trying to build?"
+        label="Project Details"
         errors={state.errors?.message}
       >
         <textarea
@@ -63,7 +68,7 @@ export function ContactForm() {
           required
           data-lenis-prevent
           className="field mt-2 resize-y"
-          placeholder="The problem, who it's for, and any deadline you're working to."
+          placeholder="Tell us about your project, goals, and any timeline you're working to."
         />
       </Field>
 
@@ -75,7 +80,11 @@ export function ContactForm() {
         </p>
       )}
 
-      <SubmitButton />
+      <p className="text-xs text-graphite">
+        We use the details you submit to respond to your inquiry.
+      </p>
+
+      <SubmitButton label="Start a Project" />
     </form>
   );
 }

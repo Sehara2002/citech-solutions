@@ -11,14 +11,18 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Notes",
   description:
-    "Working notes on software architecture, applied AI, and the decisions that make projects succeed or fail.",
+    "Practical articles from the CITECH team on software development and technology.",
 };
 
 export default async function BlogPage() {
   const posts = await getPosts();
 
   return (
-    <PageHeader eyebrow="Notes" title="What we learned, written down.">
+    <PageHeader
+      eyebrow="Notes"
+      title="Ideas, Insights and Perspectives"
+      lede="Practical articles from the CITECH team on software development and technology."
+    >
       {posts.length === 0 ? (
         <EmptyState title="Nothing published yet.">
           Add an .mdx file to <code>src/content/blog</code> to publish.

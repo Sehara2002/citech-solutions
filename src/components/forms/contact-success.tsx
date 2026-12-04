@@ -9,13 +9,13 @@ export function ContactSuccess() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-      className="border border-signal p-8"
+      className="border border-signal bg-wash/40 p-8 rounded-sm"
       role="status"
     >
-      <p className="annotation text-signal">Message sent</p>
-      <p className="display-md mt-3">We&apos;ll reply within one working day.</p>
+      <p className="annotation text-signal">Inquiry received</p>
+      <p className="display-md mt-3">Thank you for contacting CITECH.</p>
       <p className="mt-3 text-sm text-graphite">
-        If it&apos;s urgent, call the number on the left.
+        We have received your inquiry and will reply within 1 working day.
       </p>
     </motion.div>
   );

@@ -41,7 +41,7 @@ const OPTIONS: TrackOption[] = [
     eyebrow: "Govern every Agent",
     headline: "AI & Workflow Systems",
     summary:
-      "Wire language models into real operations—with automated evaluation harnesses built before the first demo.",
+      "Wire language models into real operations - with automated evaluation harnesses built before the first demo.",
     weekOne: "Golden evaluation dataset and baseline accuracy benchmark.",
     deliverables: [
       "Automated regression suite before prompt or model tuning",
