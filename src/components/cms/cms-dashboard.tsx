@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Wordmark } from "@/components/layout/wordmark";
@@ -122,6 +122,7 @@ export function CmsDashboard({
       ? { ...initialPosts[0], originalSlug: initialPosts[0].slug }
       : emptyNote(),
   );
+  const [savedNoteDraft, setSavedNoteDraft] = useState(noteDraft);
 
   const [workDraft, setWorkDraft] = useState<WorkDraft>(() =>
     initialStudies[0]
@@ -133,10 +134,16 @@ export function CmsDashboard({
         }
       : emptyWork(),
   );
+  const [savedWorkDraft, setSavedWorkDraft] = useState(workDraft);
 
   const [teamDraft, setTeamDraft] = useState<TeamDraft>(() =>
     initialTeam[0] ? { ...initialTeam[0] } : emptyTeamMember(),
   );
+  const [savedTeamDraft, setSavedTeamDraft] = useState(teamDraft);
+
+  const noteIsDirty = JSON.stringify(noteDraft) !== JSON.stringify(savedNoteDraft);
+  const workIsDirty = JSON.stringify(workDraft) !== JSON.stringify(savedWorkDraft);
+  const teamIsDirty = JSON.stringify(teamDraft) !== JSON.stringify(savedTeamDraft);
 
   const normalizedSearch = searchQuery.trim().toLowerCase();
   const filteredPosts = initialPosts.filter((post) =>
@@ -191,6 +198,12 @@ export function CmsDashboard({
         ? "Case study details"
         : "Team member details";
 
+  useEffect(() => {
+    if (!feedback) return;
+    const timeoutId = window.setTimeout(() => setFeedback(null), 5000);
+    return () => window.clearTimeout(timeoutId);
+  }, [feedback]);
+
   const handleMarkdownUpload = async (
     event: React.ChangeEvent<HTMLInputElement>,
     target: "note" | "work",
@@ -231,49 +244,73 @@ export function CmsDashboard({
   const selectNote = (post: Post) => {
     setFeedback(null);
     setConfirmDelete(false);
-    setNoteDraft({ ...post, originalSlug: post.slug });
+    const draft = { ...post, originalSlug: post.slug };
+    setNoteDraft(draft);
+    setSavedNoteDraft(draft);
   };
 
   const selectWork = (study: CaseStudy) => {
     setFeedback(null);
     setConfirmDelete(false);
-    setWorkDraft({
+    const draft = {
       ...study,
       originalSlug: study.slug,
       stackText: study.stack.join(", "),
       featured: Boolean(study.featured),
-    });
+    };
+    setWorkDraft(draft);
+    setSavedWorkDraft(draft);
   };
 
   const selectTeam = (member: TeamMember) => {
     setFeedback(null);
     setConfirmDelete(false);
-    setTeamDraft({ ...member });
+    const draft = { ...member };
+    setTeamDraft(draft);
+    setSavedTeamDraft(draft);
   };
 
   const handleNew = () => {
     setFeedback(null);
     setConfirmDelete(false);
-    if (tab === "notes") setNoteDraft(emptyNote());
-    else if (tab === "work") setWorkDraft(emptyWork());
-    else setTeamDraft(emptyTeamMember());
+    if (tab === "notes") {
+      const draft = emptyNote();
+      setNoteDraft(draft);
+      setSavedNoteDraft(draft);
+    } else if (tab === "work") {
+      const draft = emptyWork();
+      setWorkDraft(draft);
+      setSavedWorkDraft(draft);
+    } else {
+      const draft = emptyTeamMember();
+      setTeamDraft(draft);
+      setSavedTeamDraft(draft);
+    }
   };
 
   const handleSaveNote = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!noteIsDirty) return;
     setFeedback(null);
+    const submittedDraft = {
+      ...noteDraft,
+      slug: noteDraft.slug || toSlug(noteDraft.title),
+    };
     startTransition(async () => {
-      const res = await saveNoteAction({
-        ...noteDraft,
-        slug: noteDraft.slug || toSlug(noteDraft.title),
-      });
+      const res = await saveNoteAction(submittedDraft);
       setFeedback({ ok: res.ok, text: res.message });
       if (res.ok && res.slug) {
-        setNoteDraft((prev) => ({
-          ...prev,
-          slug: res.slug!,
-          originalSlug: res.slug!,
-        }));
+        const draft = {
+          ...submittedDraft,
+          slug: res.slug,
+          originalSlug: res.slug,
+        };
+        setSavedNoteDraft(draft);
+        setNoteDraft((current) =>
+          JSON.stringify(current) === JSON.stringify(noteDraft)
+            ? draft
+            : { ...current, originalSlug: res.slug },
+        );
         router.refresh();
       }
     });
@@ -281,34 +318,45 @@ export function CmsDashboard({
 
   const handleSaveWork = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!workIsDirty) return;
     setFeedback(null);
     const stack = workDraft.stackText
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
+    const submittedDraft = {
+      ...workDraft,
+      slug: workDraft.slug || toSlug(workDraft.title),
+    };
 
     startTransition(async () => {
       const res = await saveWorkAction({
-        slug: workDraft.slug || toSlug(workDraft.title),
-        originalSlug: workDraft.originalSlug,
-        title: workDraft.title,
-        client: workDraft.client,
-        summary: workDraft.summary,
-        discipline: workDraft.discipline,
-        year: workDraft.year,
+        slug: submittedDraft.slug,
+        originalSlug: submittedDraft.originalSlug,
+        title: submittedDraft.title,
+        client: submittedDraft.client,
+        summary: submittedDraft.summary,
+        discipline: submittedDraft.discipline,
+        year: submittedDraft.year,
         stack,
-        outcome: workDraft.outcome,
-        publishedAt: workDraft.publishedAt,
-        featured: workDraft.featured,
-        body: workDraft.body,
+        outcome: submittedDraft.outcome,
+        publishedAt: submittedDraft.publishedAt,
+        featured: submittedDraft.featured,
+        body: submittedDraft.body,
       });
       setFeedback({ ok: res.ok, text: res.message });
       if (res.ok && res.slug) {
-        setWorkDraft((prev) => ({
-          ...prev,
-          slug: res.slug!,
-          originalSlug: res.slug!,
-        }));
+        const draft = {
+          ...submittedDraft,
+          slug: res.slug,
+          originalSlug: res.slug,
+        };
+        setSavedWorkDraft(draft);
+        setWorkDraft((current) =>
+          JSON.stringify(current) === JSON.stringify(workDraft)
+            ? draft
+            : { ...current, originalSlug: res.slug },
+        );
         router.refresh();
       }
     });
@@ -316,12 +364,20 @@ export function CmsDashboard({
 
   const handleSaveTeam = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!teamIsDirty) return;
     setFeedback(null);
+    const submittedDraft = teamDraft;
     startTransition(async () => {
-      const res = await saveTeamMemberAction(teamDraft);
+      const res = await saveTeamMemberAction(submittedDraft);
       setFeedback({ ok: res.ok, text: res.message });
       if (res.ok && res.slug) {
-        setTeamDraft((prev) => ({ ...prev, id: res.slug }));
+        const draft = { ...submittedDraft, id: res.slug };
+        setSavedTeamDraft(draft);
+        setTeamDraft((current) =>
+          JSON.stringify(current) === JSON.stringify(teamDraft)
+            ? draft
+            : { ...current, id: res.slug },
+        );
         router.refresh();
       }
     });
@@ -345,9 +401,19 @@ export function CmsDashboard({
       setFeedback({ ok: res.ok, text: res.message });
       setConfirmDelete(false);
       if (res.ok) {
-        if (tab === "notes") setNoteDraft(emptyNote());
-        else if (tab === "work") setWorkDraft(emptyWork());
-        else setTeamDraft(emptyTeamMember());
+        if (tab === "notes") {
+          const draft = emptyNote();
+          setNoteDraft(draft);
+          setSavedNoteDraft(draft);
+        } else if (tab === "work") {
+          const draft = emptyWork();
+          setWorkDraft(draft);
+          setSavedWorkDraft(draft);
+        } else {
+          const draft = emptyTeamMember();
+          setTeamDraft(draft);
+          setSavedTeamDraft(draft);
+        }
         router.refresh();
       }
     });
@@ -362,6 +428,29 @@ export function CmsDashboard({
 
   return (
     <>
+      {feedback && (
+        <div className="fixed right-4 top-20 z-[70] w-[calc(100vw-2rem)] max-w-sm">
+          <div
+            role={feedback.ok ? "status" : "alert"}
+            aria-atomic="true"
+            className={`pointer-events-auto flex items-start justify-between gap-4 rounded-sm border px-4 py-3 text-sm shadow-lg ${
+              feedback.ok
+                ? "border-signal/30 bg-paper text-ink"
+                : "border-red-300 bg-red-50 text-red-900"
+            }`}
+          >
+            <p>{feedback.text}</p>
+            <button
+              type="button"
+              onClick={() => setFeedback(null)}
+              aria-label="Dismiss notification"
+              className="shrink-0 cursor-pointer font-mono text-lg leading-none"
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+        </div>
+      )}
       <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-lg">
         <div className="shell flex flex-wrap items-center justify-between gap-4 py-3 md:min-h-20 md:py-0">
           <div className="flex items-center gap-3">
@@ -401,13 +490,14 @@ export function CmsDashboard({
               <button
                 type="button"
                 aria-pressed={tab === "notes"}
+                disabled={isPending}
                 onClick={() => {
                   setTab("notes");
                   setSearchQuery("");
                   setFeedback(null);
                   setConfirmDelete(false);
                 }}
-                className={`shrink-0 rounded-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                   tab === "notes"
                     ? "bg-paper text-ink shadow-sm"
                     : "text-graphite hover:text-ink"
@@ -418,13 +508,14 @@ export function CmsDashboard({
               <button
                 type="button"
                 aria-pressed={tab === "work"}
+                disabled={isPending}
                 onClick={() => {
                   setTab("work");
                   setSearchQuery("");
                   setFeedback(null);
                   setConfirmDelete(false);
                 }}
-                className={`shrink-0 rounded-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                   tab === "work"
                     ? "bg-paper text-ink shadow-sm"
                     : "text-graphite hover:text-ink"
@@ -435,13 +526,14 @@ export function CmsDashboard({
               <button
                 type="button"
                 aria-pressed={tab === "team"}
+                disabled={isPending}
                 onClick={() => {
                   setTab("team");
                   setSearchQuery("");
                   setFeedback(null);
                   setConfirmDelete(false);
                 }}
-                className={`shrink-0 rounded-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                   tab === "team"
                     ? "bg-paper text-ink shadow-sm"
                     : "text-graphite hover:text-ink"
@@ -454,7 +546,8 @@ export function CmsDashboard({
             <button
               type="button"
               onClick={handleNew}
-              className="btn btn-primary !py-2 !px-3.5"
+              disabled={isPending}
+              className="btn btn-primary !py-2 !px-3.5 disabled:cursor-not-allowed disabled:opacity-50"
             >
               + New {tab === "notes" ? "Note" : tab === "work" ? "Case study" : "Member"}
             </button>
@@ -533,7 +626,8 @@ export function CmsDashboard({
                           key={post.slug}
                           type="button"
                           onClick={() => selectNote(post)}
-                          className={`w-full border-l-2 px-4 py-3.5 text-left transition-colors cursor-pointer ${
+                          disabled={isPending}
+                          className={`w-full border-l-2 px-4 py-3.5 text-left transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                             active
                               ? "border-signal bg-wash/70"
                               : "border-transparent hover:bg-wash/40"
@@ -566,7 +660,8 @@ export function CmsDashboard({
                           key={study.slug}
                           type="button"
                           onClick={() => selectWork(study)}
-                          className={`w-full border-l-2 px-4 py-3.5 text-left transition-colors cursor-pointer ${
+                          disabled={isPending}
+                          className={`w-full border-l-2 px-4 py-3.5 text-left transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                             active
                               ? "border-signal bg-wash/70"
                               : "border-transparent hover:bg-wash/40"
@@ -605,7 +700,8 @@ export function CmsDashboard({
                         key={member.id}
                         type="button"
                         onClick={() => selectTeam(member)}
-                        className={`w-full border-l-2 px-4 py-3.5 text-left transition-colors cursor-pointer ${
+                        disabled={isPending}
+                        className={`w-full border-l-2 px-4 py-3.5 text-left transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                           active
                             ? "border-signal bg-wash/70"
                             : "border-transparent hover:bg-wash/40"
@@ -634,18 +730,6 @@ export function CmsDashboard({
                   Update the fields below, then save your changes.
                 </p>
               </div>
-
-            {feedback && (
-              <div
-                className={`mb-6 rounded-sm border px-4 py-3 text-sm ${
-                  feedback.ok
-                    ? "border-signal/30 bg-wash text-ink"
-                    : "border-red-300 bg-red-50 text-red-900"
-                }`}
-              >
-                {feedback.text}
-              </div>
-            )}
 
             {tab === "notes" ? (
               <form onSubmit={handleSaveNote} className="space-y-5">
@@ -787,8 +871,8 @@ export function CmsDashboard({
                   <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="submit"
-                      disabled={isPending}
-                      className="btn btn-primary"
+                      disabled={isPending || !noteIsDirty}
+                      className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isPending ? "Saving..." : "Save Note"}
                     </button>
@@ -1036,8 +1120,8 @@ export function CmsDashboard({
                   <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="submit"
-                      disabled={isPending}
-                      className="btn btn-primary"
+                      disabled={isPending || !workIsDirty}
+                      className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isPending ? "Saving..." : "Save Case Study"}
                     </button>
@@ -1142,8 +1226,8 @@ export function CmsDashboard({
                   <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="submit"
-                      disabled={isPending}
-                      className="btn btn-primary"
+                      disabled={isPending || !teamIsDirty}
+                      className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isPending ? "Saving..." : "Save Member"}
                     </button>
