@@ -1,31 +1,25 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import matter from "gray-matter";
+import { getR2Text, listR2ObjectKeys } from "@/lib/r2";
 
-const ROOT = path.join(process.cwd(), "src", "content");
-
-/**
- * Reads one MDX directory into plain objects. The only place the
- * filesystem is touched - swap this for a DB client and the collection
- * modules above it don't change.
- */
-export async function readCollection<T>(dir: string): Promise<T[]> {
-  const full = path.join(ROOT, dir);
-  let files: string[];
-
-  try {
-    files = await fs.readdir(full);
-  } catch {
-    return []; // An empty collection is not an error.
-  }
-
+export async function readCollection<T>(
+  collection: "blog" | "portfolio",
+): Promise<T[]> {
+  const prefix = `${collection}/`;
+  const keys = await listR2ObjectKeys(prefix);
   const items = await Promise.all(
-    files
-      .filter((file) => file.endsWith(".mdx"))
-      .map(async (file) => {
-        const raw = await fs.readFile(path.join(full, file), "utf8");
+    keys
+      .filter((key) => {
+        const file = key.slice(prefix.length);
+        return file.endsWith(".mdx") && !file.includes("/");
+      })
+      .map(async (key) => {
+        const raw = await getR2Text(key);
+        if (raw === null) {
+          throw new Error(`R2 listed "${key}" but the object could not be read.`);
+        }
         const { data, content } = matter(raw);
-        return { ...data, slug: file.replace(/\.mdx$/, ""), body: content };
+        const slug = key.slice(prefix.length, -".mdx".length);
+        return { ...data, slug, body: content };
       }),
   );
 

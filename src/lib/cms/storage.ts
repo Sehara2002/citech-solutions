@@ -1,8 +1,7 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import matter from "gray-matter";
+import { getTeam, type TeamMember } from "@/lib/content/team";
+import { deleteR2Object, putR2Text } from "@/lib/r2";
 
-const CONTENT_ROOT = path.join(process.cwd(), "src", "content");
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function sanitizeSlug(raw: string): string {
@@ -18,14 +17,9 @@ export function sanitizeSlug(raw: string): string {
   return normalized;
 }
 
-function resolveCollectionFile(collection: "blog" | "portfolio", slug: string) {
+function resolveCollectionKey(collection: "blog" | "portfolio", slug: string) {
   const safe = sanitizeSlug(slug);
-  const dir = path.join(CONTENT_ROOT, collection);
-  const filePath = path.join(dir, `${safe}.mdx`);
-  if (!filePath.startsWith(dir + path.sep)) {
-    throw new Error("Invalid file path.");
-  }
-  return { dir, filePath, slug: safe };
+  return { key: `${collection}/${safe}.mdx`, slug: safe };
 }
 
 export type NoteInput = {
@@ -40,8 +34,10 @@ export type NoteInput = {
 };
 
 export async function saveNote(input: NoteInput): Promise<string> {
-  const { dir, filePath, slug } = resolveCollectionFile("blog", input.slug);
-  await fs.mkdir(dir, { recursive: true });
+  const { key, slug } = resolveCollectionKey("blog", input.slug);
+  const originalKey = input.originalSlug
+    ? resolveCollectionKey("blog", input.originalSlug).key
+    : null;
 
   const fileContent = matter.stringify(input.body.trimStart(), {
     title: input.title,
@@ -51,10 +47,10 @@ export async function saveNote(input: NoteInput): Promise<string> {
     publishedAt: input.publishedAt,
   });
 
-  await fs.writeFile(filePath, fileContent, "utf8");
+  await putR2Text(key, fileContent, "text/markdown; charset=utf-8");
 
-  if (input.originalSlug && input.originalSlug !== slug) {
-    await deleteCollectionItem("blog", input.originalSlug).catch(() => {});
+  if (originalKey && originalKey !== key) {
+    await deleteR2Object(originalKey);
   }
 
   return slug;
@@ -76,8 +72,10 @@ export type WorkInput = {
 };
 
 export async function saveWork(input: WorkInput): Promise<string> {
-  const { dir, filePath, slug } = resolveCollectionFile("portfolio", input.slug);
-  await fs.mkdir(dir, { recursive: true });
+  const { key, slug } = resolveCollectionKey("portfolio", input.slug);
+  const originalKey = input.originalSlug
+    ? resolveCollectionKey("portfolio", input.originalSlug).key
+    : null;
 
   const fileContent = matter.stringify(input.body.trimStart(), {
     title: input.title,
@@ -91,10 +89,10 @@ export async function saveWork(input: WorkInput): Promise<string> {
     featured: Boolean(input.featured),
   });
 
-  await fs.writeFile(filePath, fileContent, "utf8");
+  await putR2Text(key, fileContent, "text/markdown; charset=utf-8");
 
-  if (input.originalSlug && input.originalSlug !== slug) {
-    await deleteCollectionItem("portfolio", input.originalSlug).catch(() => {});
+  if (originalKey && originalKey !== key) {
+    await deleteR2Object(originalKey);
   }
 
   return slug;
@@ -104,8 +102,8 @@ export async function deleteCollectionItem(
   collection: "blog" | "portfolio",
   slug: string,
 ): Promise<void> {
-  const { filePath } = resolveCollectionFile(collection, slug);
-  await fs.unlink(filePath);
+  const { key } = resolveCollectionKey(collection, slug);
+  await deleteR2Object(key);
 }
 
 export type TeamMemberInput = {
@@ -115,26 +113,12 @@ export type TeamMemberInput = {
   note: string;
 };
 
-const TEAM_FILE = path.join(CONTENT_ROOT, "team.json");
-
-async function readTeamFile(): Promise<Array<Required<TeamMemberInput>>> {
-  try {
-    const raw = await fs.readFile(TEAM_FILE, "utf8");
-    const parsed = JSON.parse(raw) as Array<Required<TeamMemberInput>>;
-    if (Array.isArray(parsed)) return parsed;
-  } catch {
-    // Initialize fresh if missing
-  }
-  return [];
-}
-
 export async function saveTeamMember(input: TeamMemberInput): Promise<string> {
-  await fs.mkdir(CONTENT_ROOT, { recursive: true });
-  const list = await readTeamFile();
+  const list = await getTeam();
   const id = input.id ? sanitizeSlug(input.id) : sanitizeSlug(input.name);
   const existingIndex = list.findIndex((item) => item.id === id);
 
-  const record = {
+  const record: TeamMember = {
     id,
     name: input.name.trim(),
     role: input.role.trim(),
@@ -147,13 +131,21 @@ export async function saveTeamMember(input: TeamMemberInput): Promise<string> {
     list.push(record);
   }
 
-  await fs.writeFile(TEAM_FILE, JSON.stringify(list, null, 2) + "\n", "utf8");
+  await putR2Text(
+    "team.json",
+    JSON.stringify(list, null, 2) + "\n",
+    "application/json; charset=utf-8",
+  );
   return id;
 }
 
 export async function deleteTeamMember(id: string): Promise<void> {
   const safeId = sanitizeSlug(id);
-  const list = await readTeamFile();
+  const list = await getTeam();
   const next = list.filter((item) => item.id !== safeId);
-  await fs.writeFile(TEAM_FILE, JSON.stringify(next, null, 2) + "\n", "utf8");
+  await putR2Text(
+    "team.json",
+    JSON.stringify(next, null, 2) + "\n",
+    "application/json; charset=utf-8",
+  );
 }
