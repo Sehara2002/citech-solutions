@@ -1,0 +1,191 @@
+---
+title: >-
+  Building AirLux: Designing an Enterprise AC Sales, Installation & Lifecycle
+  Management Platform
+summary: >-
+  Air conditioning businesses don't just sell hardware—they manage multi-year
+  relationships. From the moment a customer browses an AC unit online to site
+  inspection, installation, warranty validation, Annual Maintenance Contracts
+  (AMC), spare-part logistics, and recurring preventive servicing, a single
+  unit's lifecycle spans years.
+author: CITECH Team
+readingMinutes: 4
+publishedAt: '2026-12-05'
+---
+Air conditioning businesses don't just sell hardware—they manage multi-year relationships. From the moment a customer browses an AC unit online to site inspection, installation, warranty validation, Annual Maintenance Contracts (AMC), spare-part logistics, and recurring preventive servicing, a single unit's lifecycle spans years.
+
+Yet many HVAC and AC service providers still run on phone calls, paper job cards, and disconnected spreadsheets. That gap was the starting point for **AirLux**—an AC Sales & Service Management System built by **Team Trivon** (Faculty of Information Technology, University of Moratuwa) for **Vave.lk**.
+
+In this post, I'll walk through what AirLux is, the full system architecture, the tech stack powering it, how the end-to-end workflows connect, and what I built across the frontend, backend, security, and cloud deployment layers.
+
+---
+
+## The Problem: Why Traditional HVAC Operations Break Down
+
+Most off-the-shelf tools treat sales and after-sales service as separate worlds. In practice, that fragmentation causes real operational pain:
+
+- **Disconnected service requests:** Requests arrive via phone or informal messages, making job status, technician availability, and unit history hard to track.
+- **Manual warranty & AMC checks:** Without automated eligibility validation against installation dates and active contracts, teams risk billing errors or unauthorized free services.
+- **Inventory blind spots:** Spare parts and field tools aren't tied directly to installation and repair tickets, leading to stockouts and delayed jobs.
+- **Zero lifecycle continuity:** Once an invoice is paid, the customer loses visibility into upcoming maintenance schedules, warranty coverage, and past repairs.
+
+AirLux solves this by combining a **customer-facing e-commerce storefront** with a **10-role internal operations ERP** on a single centralized platform.
+
+---
+
+## Dual-Facing Platform Capabilities
+
+### 1. Customer-Facing Storefront & Self-Service Portal
+Customers can browse AC units by category, brand, BTU capacity, and price, then check out using two distinct purchase modes:
+- **Buy Only (`ALX-BO-XXXX`):** Direct product purchase with shipping details and bank transfer slip upload.
+- **Buy & Install (`ALX-BI-XXXX`):** Product purchase bundled with a pre-installation site inspection fee, automated inspection scheduling, itemized quotation/invoice approval, installation execution, and long-term preventive maintenance tracking.
+
+Beyond purchasing, customers get a self-service dashboard to track orders (with CSV export), submit service/repair requests, raise support inquiries, leave feedback, and manage profile and notification preferences.
+
+### 2. Internal Enterprise Operations (10-Role RBAC)
+Internally, AirLux coordinates nine staff roles alongside customers through strict Role-Based Access Control (RBAC):
+- **Super Admin:** Platform governance, user lifecycle management, system configuration (business rules, profit margins, feature flags), instant/scheduled maintenance mode, and centralized system logs.
+- **Manager:** Executive KPI overview, purchase request and non-PO exception approvals, ticket queue oversight, and operational/inventory analytics.
+- **Inventory Manager:** Warehouse stock, serialized asset tracking, 3-step product creation wizard, tool lending, stock reservations, dispatch/logistics (with gate pass printing), procurement (PO & Goods Received Notes), leftover returns, RMA, and quarantine.
+- **Finance Officer:** Bank slip verification across Buy Only, Inspection, Invoice, Maintenance, and Repair payments; itemized PDF invoice generation; payment audit logs; and CSV/PDF financial reporting.
+- **Main Technician:** Site inspection report reviews, material requisition creation, preventive maintenance scheduling, and service team allocation.
+- **Service Teams:** Field execution portal for assigned jobs, vehicle tracking, spare-part consumption logging, and field report submission.
+- **Inspection Team:** On-site architectural, room dimension, electrical, and routing feasibility assessments.
+- **Customer Support Agent (CSA):** Inquiry triage, service ticket management, and maintenance schedule notification dispatch.
+- **Sales Staff:** Lead conversion, quotations, and consultation bridges.
+
+---
+
+## Full System Architecture
+
+AirLux is built on a decoupled client-server architecture. An **Angular 22** Single Page Application communicates over RESTful JSON/multipart APIs with a **Node.js + Express 5** backend, backed by **MongoDB Atlas** (via Mongoose 9) and supported by automated background workers and external integrations.
+
+```mermaid
+flowchart TD
+    subgraph Client["Presentation Layer (Angular 22 + Tailwind CSS v4 + Spartan UI)"]
+        Public["Public Storefront: Landing, Catalog, Product Detail, Auth, Maintenance"]
+        CustPortal["Customer Portal: Dashboard, Mixed Cart, Checkout, Orders, Service Requests, Profile"]
+        AdminPortal["Super Admin Console: Overview, User Directory, System Config, System Logs"]
+        StaffPortals["Staff Portals: Manager, Inventory, Finance, Main Tech, Service Team, Inspection, CSA"]
+    end
+
+    subgraph Security["Frontend Route Guards"]
+        AuthG["authGuard (JWT Session Validation)"]
+        MaintG["maintenanceGuard (Lockout & Countdown Banner)"]
+        RoleG["roleGuard (RBAC Route Enforcement)"]
+    end
+
+    subgraph APILayer["Application & API Layer (Node.js + Express 5)"]
+        Gateway["Express App: CORS, 50MB Parsers, /healthz, Static /uploads"]
+        Router["API Router (/api)"]
+        AuthMid["auth.middleware (Bearer JWT & Role Decoder)"]
+        MaintMid["maintenance.middleware (503 Enforcement with SUPER_ADMIN Bypass)"]
+    end
+
+    subgraph Domain["Modular Backend Services (backend/src/modules)"]
+        Identity["auth / user / super-admin / system-config"]
+        Customer["customer (dashboard, order, profile, notifications)"]
+        Operations["manager / inventory-manager / finance / finance-workflow"]
+        Field["technician / service-team / inspection-team / csa / sales"]
+        Shared["shared (order, inspection, installation, maintenance, repair, ticket, audit, notification)"]
+    end
+
+    subgraph Workers["Background Jobs & Startup Workers"]
+        CronCancel["paymentAutoCancelJob (48h / 14d Expiry)"]
+        CronCleanup["rejectedRequestCleanupJob (30d Cleanup)"]
+        Reminders["Invoice & Inspection Reminder Schedulers"]
+        NotifWorkers["Scheduled Maintenance & Admin Notification Workers"]
+        StartupRepair["Startup Orphan Installation -> MaintenanceSchedule Repair"]
+    end
+
+    subgraph Infra["Persistence & External Integrations"]
+        Mongo[(MongoDB Atlas — Mongoose 9)]
+        Firebase["Firebase Auth & Admin SDK (Phone SMS OTP)"]
+        Google["Google OAuth 2.0"]
+        SMTP["Nodemailer (Transactional HTML Emails)"]
+        OCR["Tesseract.js (Bank Slip OCR)"]
+        PDF["PDFKit & pdf-parse (Invoices & Parsing)"]
+    end
+
+    Client --> Security
+    Security --> Gateway
+    Gateway --> Router
+    Router --> AuthMid
+    Router --> MaintMid
+    AuthMid --> Domain
+    Domain --> Mongo
+    Workers --> Domain
+    Domain --> Infra
+```
+
+### How the Backend Is Structured
+Rather than a flat MVC layout, the backend is organized around **role-specific domain modules** (`auth`, `customer`, `super-admin`, `manager`, `inventory-manager`, `finance`, `finance-workflow`, `technician`, `service-team`, `inspection-team`, `csa`, `sales`) and **shared lifecycle engines** (`order`, `inspection`, `installation`, `maintenance`, `repair`, `serviceTicket`, `jobMaterialRequest`, `service-history`, `audit`, `notification`, `inquiry`, `feedback`).
+
+On boot (`server.js`), the API:
+1. Validates runtime configuration and connects to MongoDB Atlas.
+2. Runs a non-fatal **startup repair worker** that scans for completed installations missing a linked `MaintenanceSchedule` and automatically generates them with sequential `MS-XXXX` ticket IDs.
+3. Starts scheduled background jobs (payment auto-cancellation, rejected-request cleanup, invoice/inspection reminders, and maintenance/admin notification dispatchers).
+4. Exposes `/healthz` for cloud readiness probes alongside `/api/*` and static `/uploads`.
+
+---
+
+## Technology Stack
+
+### Frontend
+- **Framework:** Angular 22 (`@angular/core ^22.2.6`) with standalone components, Angular Signals, lazy-loaded feature routes, and RxJS (`~7.8.0`).
+- **Styling & UI:** Tailwind CSS v4 (`^4.3.5`), Spartan UI primitives (`@spartan-ng/brain ^1.9.0`), and Lucide icons (`@lucide/angular`, `@ng-icons/lucide`).
+- **Authentication:** Firebase JS SDK (`^12.12.1`) for phone SMS OTP alongside Google OAuth 2.0 and JWT session handling.
+- **Testing:** Karma + Jasmine for unit tests and Playwright (`^1.65.1`) for browser verification.
+
+### Backend & Data
+- **Runtime & API:** Node.js (`>=24.15.0 <25`) with Express 5 (`^5.2.1`) and `express-validator`.
+- **Database:** MongoDB Atlas with Mongoose 9 (`^9.2.1`) across 40+ domain models and atomic sequence counters (`ALX-BO-XXXX`, `ALX-BI-XXXX`, `MS-XXXX`).
+- **Security:** `jsonwebtoken` (JWT), `bcryptjs` (password hashing), `firebase-admin` (`^13.8.0`), and `cors`.
+- **Documents, OCR & Notifications:** `nodemailer` (HTML transactional emails), `pdfkit` & `pdf-parse` (itemized PDF invoices), `tesseract.js` (bank slip OCR), `multer` (multipart uploads up to 50MB), and `json2csv` (CSV exports).
+- **Scheduling & Holidays:** `node-cron`, `node-schedule`, and `date-holidays` (Sri Lankan public holiday exclusions for inspection scheduling).
+- **Testing:** Mocha (`tests/unit/*.test.js`), Node's built-in test runner (`test/*.test.js`), and hosting smoke tests (`tests/hosting/*.test.js`).
+
+### Cloud Hosting & CI/CD
+- **Frontend:** Deployed to **Azure Static Web Apps** via GitHub Actions.
+- **Backend:** Deployed to **Azure App Service** via GitHub Actions (with automated hosting smoke tests before deployment).
+
+---
+
+## Core End-to-End Workflows
+
+1. **Mixed-Cart & Dual Checkout:** Customers can add both *Buy Only* and *Buy & Install* items to the same cart. The frontend detects mixed order types, lets customers select items per checkout flow, and initializes atomic order references (`ALX-BO-XXXX` vs. `ALX-BI-XXXX`) on the backend.
+2. **Payment Verification & Audit Trail:** Customers upload bank transfer slips (PDF/PNG/JPG). Finance Officers approve or reject slips with reasons; rejected slips can be re-uploaded without creating duplicate orders. Every financial action is recorded in an immutable Payment Audit Log.
+3. **Inspection-to-Installation Pipeline:** For *Buy & Install* orders, verified inspection payments unlock a 30-day inspection calendar (capped at 4 inspections/day, excluding public holidays). Once the Inspection Team submits site measurements and feasibility notes, the Main Technician requests materials, Finance issues an itemized PDF invoice for customer acceptance, and the Service Team executes the installation.
+4. **Automated Warranty, AMC & Preventive Maintenance:** Completed installations automatically link to a `MaintenanceSchedule`. When a customer raises a service request, the system checks warranty expiration and active AMC coverage to route the job as warranty-covered, AMC preventive maintenance, or paid repair—building a permanent service history for each AC unit.
+
+---
+
+## My Engineering Contributions
+
+As a full-stack developer on Team Trivon, my work focused on **platform security, identity, customer experience, administrative governance, cross-portal UI consistency, and cloud deployment** across both the Angular frontend and Node.js/Express backend:
+
+### 1. Authentication, Security & RBAC Infrastructure
+- Designed and implemented the end-to-end authentication system: JWT issuance and verification, `bcryptjs` password hashing, account lockout protection, email OTP verification, secondary email verification, and secure password reset flows.
+- Integrated **Google OAuth 2.0** and **Firebase Phone Authentication (SMS OTP)** across both frontend and backend.
+- Built the backend `authorize` middleware and frontend `authGuard`, `roleGuard`, and `maintenanceGuard` to enforce strict role-based access and automatic role-specific dashboard redirection across all 10 user roles.
+
+### 2. Super Admin Governance, System Configuration & Maintenance Mode
+- Built the **Super Admin Portal** end-to-end: Platform Overview metrics, User Management (search, filtering, pagination, role assignment, account deactivation, and reactivation request workflows), and centralized **System Logs Monitoring** with filtering, retention controls, bulk deletion, and CSV export.
+- Implemented the **System Configuration** engine (`SystemConfig` model, service, and tabbed UI) for managing business rules, profit margin configurations, and feature flags.
+- Engineered the **Instant & Scheduled Maintenance Mode** system: backend `maintenanceMiddleware` (returning `503` with maintenance metadata while allowing `SUPER_ADMIN` bypass), frontend `maintenanceGuard` with live countdown banners, and automated scheduled maintenance start/deactivation notification emails.
+
+### 3. Customer Portal, Service Requests & Notifications
+- Built the public **Landing Page** (with skeleton loaders, service overviews, and responsive customer reviews) and the **Customer Dashboard** (order history, search filtering, CSV export, service request tracking, and review triggers).
+- Implemented **Customer Profile Management** (profile photo uploads, contact/address updates, secondary email OTP verification, and account deletion) and notification preference settings.
+- Built customer **Service Request**, **Inquiry**, and **Feedback** workflows with backend CRUD, validation, payment tracking, and audit logging.
+
+### 4. Backend Modularization, Seeding & Cross-Portal Stabilization
+- Restructured the backend into clean domain modules with centralized route mounting and created database seeding scripts for users, products, orders, and system configurations.
+- Led cross-portal UI/UX standardization and contract alignment across the Manager, Inventory Manager, Dispatch/Logistics, and Technician portals—unifying the AirLux emerald/forest design palette, `PortalIconsModule`, accessible `alertdialog` confirmation safeguards, and mobile-responsive layouts across all role portals.
+- Configured **Azure Static Web Apps** and **Azure App Service** GitHub Actions CI/CD pipelines to automate production builds, hosting checks, and deployments.
+
+---
+
+## Key Takeaways
+
+Building AirLux demonstrated how much operational friction disappears when e-commerce, field engineering, inventory, and finance share a single source of truth. Designing around strict RBAC boundaries, atomic document counters, automated background workers, and a clean modular API allowed a five-person team to deliver a production-deployed platform covering the entire multi-year lifecycle of an AC unit.

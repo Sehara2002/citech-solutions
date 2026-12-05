@@ -116,15 +116,15 @@ export default async function CaseStudyPage({ params }: Params) {
 
       {/* Main Content + Sticky Sidebar */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_320px] lg:gap-16 items-start">
-          <article className="prose max-w-none">
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+          <article className="prose min-w-0 max-w-none">
             <MDXRemote
               source={study.body}
               options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
             />
           </article>
 
-          <aside className="space-y-6 lg:sticky lg:top-28">
+          <aside className="min-w-0 space-y-6 lg:sticky lg:top-28">
             <div className="rounded-sm border border-line bg-wash/50 p-6">
               <p className="annotation text-signal">Have a similar project?</p>
               <h2 className="display-md mt-2">Let&apos;s scope it together.</h2>

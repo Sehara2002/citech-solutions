@@ -338,6 +338,18 @@
     font-size: 1.125rem;
     color: var(--color-ink);
   }
+
+  .prose pre {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .prose pre > code {
+    display: block;
+    white-space: inherit;
+    overflow-wrap: inherit;
+  }
 }
 
 /* ---------- THE SIGNAL ----------

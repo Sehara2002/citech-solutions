@@ -176,6 +176,20 @@ export function CmsDashboard({
   );
   const sectionName =
     tab === "notes" ? "notes" : tab === "work" ? "case studies" : "team members";
+  const sectionTitle =
+    tab === "notes" ? "Notes" : tab === "work" ? "Case studies" : "Team members";
+  const sectionCount =
+    tab === "notes"
+      ? initialPosts.length
+      : tab === "work"
+        ? initialStudies.length
+        : initialTeam.length;
+  const editorTitle =
+    tab === "notes"
+      ? "Note details"
+      : tab === "work"
+        ? "Case study details"
+        : "Team member details";
 
   const handleMarkdownUpload = async (
     event: React.ChangeEvent<HTMLInputElement>,
@@ -348,9 +362,8 @@ export function CmsDashboard({
 
   return (
     <>
-      {/* Dedicated CMS sticky header replacing the main site navbar */}
-      <header className="sticky top-0 z-50 bg-paper/90 backdrop-blur-lg shadow-[0_1px_0_var(--color-line)]">
-        <div className="shell flex flex-wrap items-center justify-between gap-4 py-3 md:h-20 md:py-0">
+      <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-lg">
+        <div className="shell flex flex-wrap items-center justify-between gap-4 py-3 md:min-h-20 md:py-0">
           <div className="flex items-center gap-3">
             <Wordmark />
             <span className="rounded-sm border border-signal/25 bg-wash px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-signal">
@@ -358,19 +371,45 @@ export function CmsDashboard({
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex rounded-sm border border-line bg-wash/60 p-1">
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-ghost !py-2 !px-3 text-[10px] sm:text-xs"
+            >
+              View Main Site &nearr;
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={isPending}
+              className="btn btn-ghost !py-2 !px-3 text-[10px] sm:text-xs"
+            >
+              Sign out
+            </button>
+          </div>
+        </div>
+
+        <div className="border-t border-line/80 bg-paper/90">
+          <div className="shell flex flex-wrap items-center justify-between gap-3 py-2.5">
+            <div
+              role="group"
+              aria-label="CMS sections"
+              className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-sm border border-line bg-wash/50 p-1"
+            >
               <button
                 type="button"
+                aria-pressed={tab === "notes"}
                 onClick={() => {
                   setTab("notes");
                   setSearchQuery("");
                   setFeedback(null);
                   setConfirmDelete(false);
                 }}
-                className={`rounded-sm px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
                   tab === "notes"
-                    ? "bg-paper text-ink shadow-xs"
+                    ? "bg-paper text-ink shadow-sm"
                     : "text-graphite hover:text-ink"
                 }`}
               >
@@ -378,15 +417,16 @@ export function CmsDashboard({
               </button>
               <button
                 type="button"
+                aria-pressed={tab === "work"}
                 onClick={() => {
                   setTab("work");
                   setSearchQuery("");
                   setFeedback(null);
                   setConfirmDelete(false);
                 }}
-                className={`rounded-sm px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
                   tab === "work"
-                    ? "bg-paper text-ink shadow-xs"
+                    ? "bg-paper text-ink shadow-sm"
                     : "text-graphite hover:text-ink"
                 }`}
               >
@@ -394,15 +434,16 @@ export function CmsDashboard({
               </button>
               <button
                 type="button"
+                aria-pressed={tab === "team"}
                 onClick={() => {
                   setTab("team");
                   setSearchQuery("");
                   setFeedback(null);
                   setConfirmDelete(false);
                 }}
-                className={`rounded-sm px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-sm px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
                   tab === "team"
-                    ? "bg-paper text-ink shadow-xs"
+                    ? "bg-paper text-ink shadow-sm"
                     : "text-graphite hover:text-ink"
                 }`}
               >
@@ -413,177 +454,187 @@ export function CmsDashboard({
             <button
               type="button"
               onClick={handleNew}
-              className="btn btn-ghost !py-2 !px-3.5"
+              className="btn btn-primary !py-2 !px-3.5"
             >
-              + New {tab === "notes" ? "Note" : tab === "work" ? "Work" : "Member"}
+              + New {tab === "notes" ? "Note" : tab === "work" ? "Case study" : "Member"}
             </button>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              disabled={isPending}
-              className="btn btn-ghost !py-2 !px-3.5"
-            >
-              Sign out
-            </button>
-
-            <Link
-              href="/"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-primary !py-2 !px-4"
-            >
-              View Main Site &nearr;
-            </Link>
           </div>
         </div>
       </header>
 
-      <section className="relative py-8 md:py-10">
+      <section className="min-h-[calc(100svh-8rem)] bg-wash/30 py-8 font-sans md:py-10">
         <div className="shell">
-          {/* Main 2-column workspace */}
-          <div className="grid gap-8 lg:grid-cols-[300px_1fr] items-start">
-          {/* Sidebar list */}
-          <aside className="rounded-sm border border-line bg-paper overflow-hidden">
-            <div className="border-b border-line bg-wash/60 px-4 py-3 flex items-center justify-between">
-              <span className="annotation">
-                {tab === "notes"
-                  ? "All Notes"
-                  : tab === "work"
-                    ? "All Case Studies"
-                    : "Team Members"}
-              </span>
-              <Link
-                href={
-                  tab === "notes"
-                    ? "/blog"
-                    : tab === "work"
-                      ? "/portfolio"
-                      : "/about"
-                }
-                target="_blank"
-                className="font-mono text-[11px] text-signal hover:underline"
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4 md:mb-8">
+            <div>
+              <p className="annotation text-signal">CITECH Studio / CMS</p>
+              <h1 className="display-md mt-2">Content studio</h1>
+              <p className="mt-2 max-w-xl text-sm text-graphite">
+                Manage notes, case studies, and team profiles from one workspace.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+            <aside className="overflow-hidden rounded-sm border border-line bg-paper shadow-[0_12px_36px_-26px_rgba(6,24,46,0.2)]">
+              <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-4">
+                <div>
+                  <h2 className="font-display text-sm font-semibold text-ink">
+                    {sectionTitle}
+                  </h2>
+                  <p className="mt-1 text-xs text-graphite">
+                    {sectionCount} {sectionCount === 1 ? "item" : "items"}
+                  </p>
+                </div>
+                <Link
+                  href={
+                    tab === "notes"
+                      ? "/blog"
+                      : tab === "work"
+                        ? "/portfolio"
+                        : "/about"
+                  }
+                  target="_blank"
+                  className="shrink-0 font-sans text-xs font-medium text-signal hover:underline"
+                >
+                  View public &nearr;
+                </Link>
+              </div>
+
+              <div className="border-b border-line p-3">
+                <label htmlFor="cms-section-search" className="sr-only">
+                  Search {sectionName}
+                </label>
+                <input
+                  id="cms-section-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder={`Search ${sectionName}...`}
+                  className="field !py-2 text-sm"
+                />
+              </div>
+
+              <div
+                data-lenis-prevent
+                className="max-h-[65vh] divide-y divide-line overflow-y-auto"
               >
-                View public &nearr;
-              </Link>
-            </div>
-
-            <div className="border-b border-line p-3">
-              <label htmlFor="cms-section-search" className="sr-only">
-                Search {sectionName}
-              </label>
-              <input
-                id="cms-section-search"
-                type="search"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder={`Search ${sectionName}...`}
-                className="field !py-2 text-sm"
-              />
-            </div>
-
-            <div
-              data-lenis-prevent
-              className="divide-y divide-line max-h-[65vh] overflow-y-auto"
-            >
-              {tab === "notes" ? (
-                initialPosts.length === 0 ? (
-                  <p className="p-4 text-sm text-graphite">No notes yet.</p>
-                ) : filteredPosts.length === 0 ? (
-                  <p className="p-4 text-sm text-graphite">
-                    No notes found for {searchQuery}.
-                  </p>
-                ) : (
-                  filteredPosts.map((post) => {
-                    const active = noteDraft.originalSlug === post.slug;
-                    return (
-                      <button
-                        key={post.slug}
-                        type="button"
-                        onClick={() => selectNote(post)}
-                        className={`w-full text-left p-4 transition-colors cursor-pointer ${
-                          active ? "bg-wash/80" : "hover:bg-wash/35"
-                        }`}
-                      >
-                        <p className="font-medium text-sm text-ink line-clamp-1">
-                          {post.title}
-                        </p>
-                        <p className="mt-1 font-mono text-[11px] text-graphite">
-                          {post.publishedAt} &middot; {post.readingMinutes}m
-                        </p>
-                      </button>
-                    );
-                  })
-                )
-              ) : tab === "work" ? (
-                initialStudies.length === 0 ? (
-                  <p className="p-4 text-sm text-graphite">No work items yet.</p>
-                ) : filteredStudies.length === 0 ? (
-                  <p className="p-4 text-sm text-graphite">
-                    No case studies found for {searchQuery}.
-                  </p>
-                ) : (
-                  filteredStudies.map((study) => {
-                    const active = workDraft.originalSlug === study.slug;
-                    return (
-                      <button
-                        key={study.slug}
-                        type="button"
-                        onClick={() => selectWork(study)}
-                        className={`w-full text-left p-4 transition-colors cursor-pointer ${
-                          active ? "bg-wash/80" : "hover:bg-wash/35"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="font-medium text-sm text-ink line-clamp-1">
-                            {study.title}
+                {tab === "notes" ? (
+                  initialPosts.length === 0 ? (
+                    <p className="p-4 text-sm text-graphite">No notes yet.</p>
+                  ) : filteredPosts.length === 0 ? (
+                    <p className="p-4 text-sm text-graphite">
+                      No notes found for {searchQuery}.
+                    </p>
+                  ) : (
+                    filteredPosts.map((post) => {
+                      const active = noteDraft.originalSlug === post.slug;
+                      return (
+                        <button
+                          key={post.slug}
+                          type="button"
+                          onClick={() => selectNote(post)}
+                          className={`w-full border-l-2 px-4 py-3.5 text-left transition-colors cursor-pointer ${
+                            active
+                              ? "border-signal bg-wash/70"
+                              : "border-transparent hover:bg-wash/40"
+                          }`}
+                        >
+                          <p className="line-clamp-1 font-display text-sm font-semibold text-ink">
+                            {post.title}
                           </p>
-                          {study.featured && (
-                            <span className="shrink-0 rounded-sm bg-signal/10 px-1.5 py-0.5 font-mono text-[10px] text-signal">
-                              Featured
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-1 font-mono text-[11px] text-graphite">
-                          {study.year} &middot; {study.discipline}
+                          <p className="mt-1 font-sans text-xs text-graphite">
+                            {post.publishedAt} &middot; {post.readingMinutes} min
+                          </p>
+                        </button>
+                      );
+                    })
+                  )
+                ) : tab === "work" ? (
+                  initialStudies.length === 0 ? (
+                    <p className="p-4 text-sm text-graphite">
+                      No work items yet.
+                    </p>
+                  ) : filteredStudies.length === 0 ? (
+                    <p className="p-4 text-sm text-graphite">
+                      No case studies found for {searchQuery}.
+                    </p>
+                  ) : (
+                    filteredStudies.map((study) => {
+                      const active = workDraft.originalSlug === study.slug;
+                      return (
+                        <button
+                          key={study.slug}
+                          type="button"
+                          onClick={() => selectWork(study)}
+                          className={`w-full border-l-2 px-4 py-3.5 text-left transition-colors cursor-pointer ${
+                            active
+                              ? "border-signal bg-wash/70"
+                              : "border-transparent hover:bg-wash/40"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="line-clamp-1 font-display text-sm font-semibold text-ink">
+                              {study.title}
+                            </p>
+                            {study.featured && (
+                              <span className="shrink-0 rounded-sm bg-signal/10 px-1.5 py-0.5 font-mono text-[10px] text-signal">
+                                Featured
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 font-sans text-xs text-graphite">
+                            {study.year} &middot; {study.discipline}
+                          </p>
+                        </button>
+                      );
+                    })
+                  )
+                ) : initialTeam.length === 0 ? (
+                  <p className="p-4 text-sm text-graphite">
+                    No team members yet.
+                  </p>
+                ) : filteredTeam.length === 0 ? (
+                  <p className="p-4 text-sm text-graphite">
+                    No team members found for {searchQuery}.
+                  </p>
+                ) : (
+                  filteredTeam.map((member) => {
+                    const active = teamDraft.id === member.id;
+                    return (
+                      <button
+                        key={member.id}
+                        type="button"
+                        onClick={() => selectTeam(member)}
+                        className={`w-full border-l-2 px-4 py-3.5 text-left transition-colors cursor-pointer ${
+                          active
+                            ? "border-signal bg-wash/70"
+                            : "border-transparent hover:bg-wash/40"
+                        }`}
+                      >
+                        <p className="line-clamp-1 font-display text-sm font-semibold text-ink">
+                          {member.name}
+                        </p>
+                        <p className="mt-1 font-sans text-xs text-graphite">
+                          {member.role}
                         </p>
                       </button>
                     );
                   })
-                )
-              ) : initialTeam.length === 0 ? (
-                <p className="p-4 text-sm text-graphite">No team members yet.</p>
-              ) : filteredTeam.length === 0 ? (
-                <p className="p-4 text-sm text-graphite">
-                  No team members found for {searchQuery}.
-                </p>
-              ) : (
-                filteredTeam.map((member) => {
-                  const active = teamDraft.id === member.id;
-                  return (
-                    <button
-                      key={member.id}
-                      type="button"
-                      onClick={() => selectTeam(member)}
-                      className={`w-full text-left p-4 transition-colors cursor-pointer ${
-                        active ? "bg-wash/80" : "hover:bg-wash/35"
-                      }`}
-                    >
-                      <p className="font-medium text-sm text-ink line-clamp-1">
-                        {member.name}
-                      </p>
-                      <p className="mt-1 font-mono text-[11px] text-graphite line-clamp-1">
-                        {member.role}
-                      </p>
-                    </button>
-                  );
-                })
-              )}
-            </div>
-          </aside>
+                )}
+              </div>
+            </aside>
 
-          {/* Editor panel */}
-          <div className="rounded-sm border border-line bg-paper p-6 md:p-8 shadow-[0_14px_40px_-24px_rgba(6,24,46,0.12)]">
+            <div className="rounded-sm border border-line bg-paper p-5 shadow-[0_12px_36px_-26px_rgba(6,24,46,0.2)] md:p-8">
+              <div className="mb-6 border-b border-line pb-5">
+                <p className="annotation text-signal">{sectionTitle}</p>
+                <h2 className="mt-2 font-display text-xl font-semibold tracking-tight text-ink">
+                  {editorTitle}
+                </h2>
+                <p className="mt-1.5 text-sm text-graphite">
+                  Update the fields below, then save your changes.
+                </p>
+              </div>
+
             {feedback && (
               <div
                 className={`mb-6 rounded-sm border px-4 py-3 text-sm ${

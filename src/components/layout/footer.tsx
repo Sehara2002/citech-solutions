@@ -1,8 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LEGAL_NAV, NAV } from "@/config/nav";
 import { SITE, SOCIALS } from "@/config/site";
 
 export function Footer() {
+  const pathname = usePathname();
+
+  if (pathname.startsWith("/citech-cms-auth-26")) return null;
+
   return (
     <footer className="band band-ink">
       <div className="shell">
