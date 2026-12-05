@@ -5,13 +5,20 @@ import { AnimatePresence, motion } from "motion/react";
 import { EASE_OUT_EXPO } from "@/config/motion";
 import { NAV } from "@/config/nav";
 
-export function MobileMenu({ open }: { open: boolean }) {
+export function MobileMenu({
+  open,
+  onNavigate,
+}: {
+  open: boolean;
+  onNavigate: () => void;
+}) {
   return (
     <AnimatePresence>
       {open && (
         <motion.div
           id="mobile-menu"
-          className="md:hidden fixed inset-x-0 top-16 bottom-0 bg-paper border-t border-line"
+          data-lenis-prevent
+          className="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto border-t border-line bg-paper md:hidden"
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
@@ -26,7 +33,11 @@ export function MobileMenu({ open }: { open: boolean }) {
                 transition={{ delay: 0.05 + i * 0.05, duration: 0.4 }}
                 className="border-b border-line"
               >
-                <Link href={item.href} className="display-md block py-5">
+                <Link
+                  href={item.href}
+                  onClick={onNavigate}
+                  className="display-md block py-5"
+                >
                   {item.label}
                 </Link>
               </motion.li>
