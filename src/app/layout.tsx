@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { BackToTop } from "@/components/layout/back-to-top";
 import { SkipLink } from "@/components/layout/skip-link";
 import { JsonLd } from "@/components/layout/json-ld";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
@@ -36,6 +37,7 @@ export default function RootLayout({
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <BackToTop />
         <JsonLd data={organizationSchema()} />
       </body>
     </html>
