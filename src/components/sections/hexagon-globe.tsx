@@ -7,7 +7,7 @@ import type { GlobeMethods } from "react-globe.gl";
 const SITE_BLUE = "#1766e8";
 const SRI_LANKA_AMBER = "#FFB020";
 const SRI_LANKA = { lat: 7.87, lng: 80.77 };
-const COUNTRY_CONNECTION_COUNT = 5;
+const COUNTRY_CONNECTION_COUNT = 10;
 const COUNTRY_CONNECTION_INTERVAL = 4800;
 const EXCLUDED_COUNTRY_CODES = new Set(["ATA", "CYN", "ESH", "KOS", "SOL", "TWN"]);
 const COUNTRY_CODE_PROPERTIES = [
@@ -227,7 +227,9 @@ function getHexPolygonColor(feature: object, activeCountryCodes: Set<string>) {
   if (!isRecord(feature) || !isRecord(feature.properties)) return SITE_BLUE;
 
   const code = getCountryCode(feature.properties);
-  return code && activeCountryCodes.has(code) ? SRI_LANKA_AMBER : SITE_BLUE;
+  return code === "LKA" || (code !== null && activeCountryCodes.has(code))
+    ? SRI_LANKA_AMBER
+    : SITE_BLUE;
 }
 
 function getAngularDistance(
@@ -378,11 +380,12 @@ export function HexagonGlobe() {
     (feature: object) => getHexPolygonColor(feature, activeCountryCodes),
     [activeCountryCodes],
   );
+
   return (
     <div
       className="hex-globe"
       role="group"
-      aria-label="Global service coverage across 195 countries, with five destinations connected at a time"
+      aria-label="Global service coverage across 195 countries, with ten destinations connected at a time"
     >
       {dataError ? (
         <span className="hex-globe__error" role="alert">
@@ -408,8 +411,10 @@ export function HexagonGlobe() {
               arcsData={activeCountries}
               arcStartLat={SRI_LANKA.lat}
               arcStartLng={SRI_LANKA.lng}
+              arcStartAltitude={0.015}
               arcEndLat="lat"
               arcEndLng="lng"
+              arcEndAltitude={0.015}
               arcColor={getSignalArcColor}
               arcAltitude={0.2}
               arcDashLength={0.22}
