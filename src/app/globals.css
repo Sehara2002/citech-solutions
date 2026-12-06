@@ -843,7 +843,10 @@
     box-shadow: 0 24px 48px -30px rgba(23, 102, 232, 0.28);
   }
 
-  .contact-page { background: linear-gradient(180deg, #f3f7fc 0%, #fbfcfe 100%); }
+  .contact-page {
+    overflow-x: clip;
+    background: linear-gradient(180deg, #f3f7fc 0%, #fbfcfe 100%);
+  }
 
   .contact-page > .shell { max-width: 82rem; }
 

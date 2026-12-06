@@ -59,8 +59,8 @@ export default function ContactPage() {
                 key={item.label}
                 className="flex justify-between gap-4 border-b border-line py-4"
               >
-                <dt className="annotation">{item.label}</dt>
-                <dd className="text-sm">
+                <dt className="annotation shrink-0">{item.label}</dt>
+                <dd className="min-w-0 text-right text-sm [overflow-wrap:anywhere]">
                   {item.href ? (
                     <a href={item.href} className="link">{item.value}</a>
                   ) : (

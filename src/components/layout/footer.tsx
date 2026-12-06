@@ -57,7 +57,7 @@ export function Footer() {
               </li>
               <li>{SITE.location}</li>
             </ul>
-            <ul className="mt-5 flex gap-4">
+            <ul className="mt-5 flex flex-wrap gap-4">
               {Object.entries(SOCIALS).map(([key, href]) => (
                 <li key={key}>
                   <a href={href} target="_blank" rel="noreferrer" className="annotation hover:text-paper">{key}</a>
