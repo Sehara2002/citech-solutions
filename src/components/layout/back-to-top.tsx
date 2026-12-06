@@ -36,6 +36,9 @@ export function BackToTop() {
             >
               <path d="m6 14 6-6 6 6" />
             </svg>
+            <span className="back-to-top-tooltip" aria-hidden="true">
+              Go back to top
+            </span>
           </button>
         </motion.div>
       )}
