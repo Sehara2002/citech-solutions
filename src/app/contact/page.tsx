@@ -19,7 +19,7 @@ const DIRECT: Array<{ label: string; value: string; href?: string }> = [
   { label: "Address", value: SITE.location },
   {
     label: "LinkedIn",
-    value: "linkedin.com/company/citech",
+    value: "linkedin.com/company/citech-software-solutions",
     href: SOCIALS.linkedin,
   },
 ];
