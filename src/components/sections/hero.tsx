@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/fade-in";
 import { HeroParallax } from "@/components/motion/hero-parallax";
+import { HexagonGlobe } from "@/components/sections/hexagon-globe";
 import { CursorGlow } from "@/components/ui/cursor-glow";
 import { SITE } from "@/config/site";
 
@@ -14,7 +14,6 @@ const STEPS = [
 export function Hero() {
   return (
     <section className="home-hero relative overflow-hidden">
-      <div className="home-hero-glow" aria-hidden />
       <CursorGlow />
       <div className="shell relative home-hero-inner">
         <div className="home-hero-copy">
@@ -48,78 +47,7 @@ export function Hero() {
 
         <HeroParallax className="home-hero-art">
           <FadeIn delay={0.2} y={18}>
-            <div className="workflow-preview">
-              <div className="workflow-topbar">
-                <div className="workflow-brand">
-                  <span className="workflow-brand-icon" aria-hidden="true">
-                    <Image
-                      src="/logo2.png"
-                      alt=""
-                      width={1083}
-                      height={300}
-                      className="h-full w-full object-cover object-left"
-                    />
-                  </span>
-                  <span>CITECH <i>/</i> SYSTEMS</span>
-                </div>
-                <span className="workflow-status">
-                  <span aria-hidden /> Thoughtful by design
-                </span>
-              </div>
-
-              <div className="workflow-content">
-                <div className="workflow-heading">
-                  <div>
-                    <p className="workflow-eyebrow">A connected business</p>
-                    <h2>Work, in sync.</h2>
-                  </div>
-                  <span className="workflow-menu" aria-hidden>•••</span>
-                </div>
-
-                <div className="workflow-map">
-                  <div className="workflow-rail" aria-hidden>
-                    <span />
-                    <span />
-                  </div>
-                  <div className="workflow-node workflow-node-request">
-                    <span className="workflow-node-icon" aria-hidden>↗</span>
-                    <div>
-                      <span className="workflow-node-label">01 / INTAKE</span>
-                      <strong>Customer request</strong>
-                      <small>Captured in one place</small>
-                    </div>
-                    <span className="workflow-node-check" aria-hidden>✓</span>
-                  </div>
-                  <div className="workflow-node workflow-node-process">
-                    <span className="workflow-node-icon" aria-hidden>⌘</span>
-                    <div>
-                      <span className="workflow-node-label">02 / PROCESS</span>
-                      <strong>Smart workflow</strong>
-                      <small>People + automation</small>
-                    </div>
-                    <span className="workflow-node-check" aria-hidden>✓</span>
-                  </div>
-                  <div className="workflow-node workflow-node-team">
-                    <span className="workflow-node-icon" aria-hidden>↗</span>
-                    <div>
-                      <span className="workflow-node-label">03 / OUTCOME</span>
-                      <strong>Your team, in flow</strong>
-                      <small>More room for good work</small>
-                    </div>
-                    <span className="workflow-node-check" aria-hidden>✓</span>
-                  </div>
-                </div>
-
-                <div className="workflow-footer">
-                  <span>DESIGNED FOR REAL OPERATIONS</span>
-                  <div>
-                    <span>Software</span>
-                    <span>AI</span>
-                    <span>Automation</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <HexagonGlobe />
           </FadeIn>
         </HeroParallax>
 

@@ -581,33 +581,11 @@
       linear-gradient(180deg, #fbfcfe 0%, #f5f9fd 100%);
   }
 
-  .home-hero-glow {
-    position: absolute;
-    z-index: -1;
-    top: -14rem;
-    right: -9rem;
-    width: min(60vw, 56rem);
-    aspect-ratio: 1;
-    border: 1px solid rgba(23, 102, 232, 0.08);
-    border-radius: 50%;
-  }
-
-  .home-hero-glow::before,
-  .home-hero-glow::after {
-    position: absolute;
-    inset: 12%;
-    border: 1px solid rgba(36, 191, 182, 0.1);
-    border-radius: inherit;
-    content: "";
-  }
-
-  .home-hero-glow::after { inset: 28%; }
-
   .home-hero-inner {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 0.94fr) minmax(25rem, 1.06fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(25rem, 1.1fr);
     align-items: center;
     column-gap: clamp(2rem, 5vw, 5.5rem);
     padding-top: clamp(4rem, 8vw, 7.5rem);
@@ -671,227 +649,151 @@
     font-weight: 700;
   }
 
-  .home-hero-art { position: relative; z-index: 0; }
+  .home-hero-art { position: relative; z-index: 0; min-width: 0; }
 
-  .workflow-preview {
-    overflow: hidden;
-    border: 1px solid rgba(210, 223, 237, 0.9);
-    border-radius: 1.5rem;
-    background: rgba(255, 255, 255, 0.92);
-    box-shadow:
-      0 38px 90px -50px rgba(17, 47, 80, 0.42),
-      0 6px 24px -16px rgba(17, 47, 80, 0.18);
-    transform: rotate(1.2deg);
-    transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
-  }
-
-  .workflow-preview:hover {
-    transform: rotate(0) translateY(-4px);
-    box-shadow: 0 42px 100px -50px rgba(17, 47, 80, 0.45);
-  }
-
-  .workflow-topbar {
-    display: flex;
-    min-height: 3.7rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    border-bottom: 1px solid #e8eef5;
-    padding: 0 1.25rem;
-  }
-
-  .workflow-brand,
-  .workflow-status,
-  .workflow-footer,
-  .workflow-footer > div {
-    display: flex;
-    align-items: center;
-  }
-
-  .workflow-brand {
-    gap: 0.6rem;
-    color: #33465d;
-    font-family: var(--font-mono);
-    font-size: 0.57rem;
-    font-weight: 600;
-    letter-spacing: 0.13em;
-  }
-
-  .workflow-brand i { color: #a4b1c0; font-style: normal; }
-
-  .workflow-brand-icon {
-    display: block;
-    width: 1.55rem;
-    height: 1.55rem;
-    overflow: hidden;
-    border-radius: 0.5rem;
-    background: white;
-  }
-
-  .workflow-status {
-    gap: 0.4rem;
-    color: #738399;
-    font-size: 0.65rem;
-  }
-
-  .workflow-status > span {
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 50%;
-    background: var(--color-pulse);
-    box-shadow: 0 0 0 0.2rem rgba(36, 191, 182, 0.13);
-  }
-
-  .workflow-content { padding: clamp(1.1rem, 2.5vw, 2rem); }
-
-  .workflow-heading {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin-bottom: 1.5rem;
-  }
-
-  .workflow-eyebrow,
-  .workflow-node-label {
-    color: #718198;
-    font-family: var(--font-mono);
-    font-size: 0.57rem;
-    font-weight: 500;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-  }
-
-  .workflow-heading h2 {
-    margin-top: 0.4rem;
-    color: #10243d;
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 2vw, 1.7rem);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-  }
-
-  .workflow-menu { color: #8ea0b3; letter-spacing: 0.2em; }
-
-  .workflow-map {
+  .hex-globe {
     position: relative;
-    display: grid;
-    gap: 0.7rem;
-    padding: 0.25rem 0;
+    isolation: isolate;
+    width: min(100%, 35rem);
+    aspect-ratio: 1;
+    margin-inline: auto;
   }
 
-  .workflow-rail {
+  .hex-globe::before {
     position: absolute;
-    top: 2.7rem;
-    bottom: 2.7rem;
-    left: 1.12rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
+    z-index: 0;
+    inset: 12%;
+    border-radius: 50%;
+    background: rgba(23, 102, 232, 0.18);
+    content: "";
+    filter: blur(2.5rem);
   }
 
-  .workflow-rail span {
-    width: 1px;
-    height: 1rem;
-    background: repeating-linear-gradient(to bottom, #b9cadb 0 3px, transparent 3px 6px);
-  }
-
-  .workflow-node {
-    position: relative;
-    display: flex;
-    min-height: 4.35rem;
-    align-items: center;
-    gap: 0.8rem;
-    border: 1px solid #e6edf5;
-    border-radius: 0.85rem;
-    background: #fff;
-    padding: 0.7rem 0.8rem;
-    box-shadow: 0 6px 18px -15px rgba(16, 36, 61, 0.4);
-    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .workflow-node:hover {
-    transform: translateX(4px);
-    border-color: #b7d1f6;
-    box-shadow: 0 12px 24px -18px rgba(23, 102, 232, 0.45);
-  }
-
-  .workflow-node-icon {
+  .hex-globe__renderer {
     position: relative;
     z-index: 1;
-    display: grid;
-    width: 2.2rem;
-    height: 2.2rem;
-    flex: 0 0 auto;
-    place-items: center;
-    border: 1px solid #dfeaf8;
-    border-radius: 0.65rem;
-    background: #f2f7ff;
-    color: var(--color-signal);
-    font-size: 1rem;
+    width: 100%;
+    height: 100%;
   }
 
-  .workflow-node-process .workflow-node-icon {
-    border-color: #d7f0ed;
-    background: #effaf8;
-    color: #07887f;
+  .hex-globe__renderer > div {
+    position: relative;
+    width: 100%;
+    height: 100%;
   }
 
-  .workflow-node-team .workflow-node-icon {
-    border-color: #e8e1fb;
-    background: #f6f3ff;
-    color: #7653c8;
+  .hex-globe canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
   }
 
-  .workflow-node > div { display: grid; gap: 0.15rem; }
-
-  .workflow-node-label { font-size: 0.48rem; }
-
-  .workflow-node strong {
-    color: #20354d;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .workflow-node small {
-    color: #8998aa;
-    font-size: 0.61rem;
-  }
-
-  .workflow-node-check {
-    display: grid;
-    width: 1.2rem;
-    height: 1.2rem;
-    margin-left: auto;
-    place-items: center;
+  .hex-globe__loading {
     border-radius: 50%;
-    background: #e9f8f5;
-    color: #07887f;
-    font-size: 0.68rem;
+    background: radial-gradient(circle, rgba(33, 99, 164, 0.28), transparent 70%);
   }
 
-  .workflow-footer {
-    justify-content: space-between;
-    gap: 1rem;
-    border-top: 1px solid #e8eef5;
-    margin-top: 1.2rem;
-    padding-top: 1rem;
+  .hex-globe__error {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--color-graphite);
+    font-size: 0.9rem;
   }
 
-  .workflow-footer > span {
-    color: #8b9aab;
-    font-family: var(--font-mono);
-    font-size: 0.48rem;
-    letter-spacing: 0.1em;
+  .hex-globe__cards {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
   }
 
-  .workflow-footer > div { gap: 0.35rem; }
+  .hex-globe__card {
+    position: absolute;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.25rem 0.55rem;
+    width: clamp(7.25rem, 12vw, 9.5rem);
+    padding: 0.75rem;
+    border: 1px solid rgba(23, 102, 232, 0.14);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 0.75rem 2rem rgba(17, 44, 80, 0.12);
+    backdrop-filter: blur(0.75rem);
+    animation: hex-globe-card-float 5.2s ease-in-out infinite;
+    transition:
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
 
-  .workflow-footer > div > span {
-    border: 1px solid #e4ebf3;
-    border-radius: 999px;
-    padding: 0.25rem 0.5rem;
-    color: #5e7086;
-    font-size: 0.52rem;
+  .hex-globe__card--healthcare {
+    top: 8%;
+    left: 0;
+    animation-delay: -0.8s;
+  }
+
+  .hex-globe__card--education {
+    top: 8%;
+    right: 0;
+    animation-delay: -2.1s;
+  }
+
+  .hex-globe__card--fitness {
+    bottom: 8%;
+    left: 0;
+    animation-delay: -3.4s;
+  }
+
+  .hex-globe__card--migration {
+    right: 0;
+    bottom: 8%;
+    animation-delay: -4.5s;
+  }
+
+  .hex-globe__card[data-active="true"] {
+    border-color: var(--color-signal);
+    box-shadow:
+      0 0 0 0.2rem rgba(23, 102, 232, 0.1),
+      0 1rem 2.25rem rgba(17, 44, 80, 0.16);
+  }
+
+  .hex-globe__card-dot {
+    grid-row: span 2;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--color-signal);
+    box-shadow: 0 0 0 0.2rem rgba(23, 102, 232, 0.11);
+  }
+
+  .hex-globe__card[data-active="true"] .hex-globe__card-dot {
+    background: #ffb020;
+    box-shadow: 0 0 0 0.2rem rgba(255, 176, 32, 0.2);
+  }
+
+  .hex-globe__card-title {
+    color: var(--color-ink);
+    font-size: 0.77rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hex-globe__card-caption {
+    grid-column: 2;
+    color: var(--color-graphite);
+    font-size: 0.58rem;
+    line-height: 1.2;
+  }
+
+  @keyframes hex-globe-card-float {
+    0%,
+    100% { transform: translateY(0); }
+    50% { transform: translateY(-0.45rem); }
   }
 
   .home-hero-steps {
@@ -1169,7 +1071,7 @@
   }
 
   @media (max-width: 1023px) {
-    .home-hero-inner { grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.95fr); column-gap: 2rem; }
+    .home-hero-inner { grid-template-columns: minmax(0, 0.95fr) minmax(22rem, 1.05fr); column-gap: 2rem; }
     .home-hero-title { font-size: clamp(3rem, 6.7vw, 4.6rem); }
     .footer-main { grid-template-columns: 1.25fr 0.75fr 1fr; gap: 2rem; }
   }
@@ -1180,8 +1082,6 @@
     .home-hero-inner { grid-template-columns: 1fr; padding-top: 4rem; }
     .home-hero-title { max-width: 38rem; font-size: clamp(3.15rem, 12vw, 5rem); }
     .home-hero-art { margin-top: 3rem; }
-    .workflow-preview { transform: none; border-radius: 1.1rem; }
-    .workflow-preview:hover { transform: translateY(-2px); }
     .home-hero-steps { grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
     .hero-location { justify-self: start; }
     .page-hero-shell { padding-block: 4.5rem; }
@@ -1195,11 +1095,6 @@
     .home-hero-inner { padding-top: 3.5rem; }
     .home-hero-title { font-size: clamp(2.8rem, 13vw, 3.8rem); }
     .home-hero-actions .btn { width: 100%; justify-content: center; }
-    .workflow-status { font-size: 0; }
-    .workflow-status > span { width: 0.5rem; height: 0.5rem; }
-    .workflow-topbar { padding-inline: 0.9rem; }
-    .workflow-content { padding: 1rem; }
-    .workflow-footer { align-items: flex-start; flex-direction: column; }
     .home-hero-steps { grid-template-columns: 1fr; }
     .footer-main { grid-template-columns: 1fr; }
     .footer-brand { grid-column: auto; }
