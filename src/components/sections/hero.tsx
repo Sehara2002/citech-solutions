@@ -26,7 +26,7 @@ export function Hero() {
             </h1>
             <p className="home-hero-lede">
               {SITE.name} turns complex business needs into clear, reliable
-              software — from custom platforms to practical AI and automation.
+              software - from custom platforms to practical AI and automation.
             </p>
             <div className="home-hero-actions">
               <Link href="/contact" className="btn btn-primary">
