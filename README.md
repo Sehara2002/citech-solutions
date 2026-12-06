@@ -34,3 +34,28 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## CMS content storage
+
+The CMS stores notes, portfolio entries, and team data in a private Cloudflare R2 bucket. Configure these server-side environment variables locally in `.env.local` and in your production hosting environment:
+
+- `R2_ENDPOINT`
+- `R2_BUCKET_NAME`
+- `R2_ACCESS_KEY_ID`
+- `R2_SECRET_ACCESS_KEY`
+
+Keep the access key secret; do not expose it through a `NEXT_PUBLIC_` variable.
+
+To migrate the repository's existing content, first preview the upload:
+
+```bash
+npm run cms:migrate-r2
+```
+
+Then upload objects that are missing from the bucket:
+
+```bash
+npm run cms:migrate-r2 -- --apply
+```
+
+Existing objects are preserved by default. `--overwrite` replaces matching objects with repository content and must be used together with `--apply`.

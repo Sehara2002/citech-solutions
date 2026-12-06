@@ -1,8 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LEGAL_NAV, NAV } from "@/config/nav";
 import { SITE, SOCIALS } from "@/config/site";
 
 export function Footer() {
+  const pathname = usePathname();
+
+  if (pathname.startsWith("/citech-cms-auth-26")) return null;
+
   return (
     <footer className="band band-ink">
       <div className="shell">
@@ -10,14 +17,22 @@ export function Footer() {
           <div>
             <p className="display-md">{SITE.tagline}</p>
             <Link href="/contact" className="btn btn-ghost mt-8">
-              Start a project
+              Start a Project
             </Link>
           </div>
 
           <div>
             <p className="annotation mb-4">Pages</p>
             <ul className="space-y-2.5">
-              {NAV.map((item) => (
+              <li>
+                <Link
+                  href="/"
+                  className="text-sm text-paper/70 transition-colors hover:text-paper"
+                >
+                  Home
+                </Link>
+              </li>
+              {NAV.filter((item) => item.href !== "/portfolio").map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -53,7 +68,7 @@ export function Footer() {
 
         <div className="mt-16 pt-6 border-t border-paper/15 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="annotation">
-            &copy; {new Date().getFullYear()} {SITE.legalName}
+            &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>
           <ul className="flex gap-6">
             {LEGAL_NAV.map((item) => (

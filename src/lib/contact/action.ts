@@ -6,7 +6,7 @@ import { sendContactEmail } from "./send-email";
 
 /**
  * No database today. To add one: parse, INSERT, then send. One line,
- * in one place — nothing else in the form changes.
+ * in one place - nothing else in the form changes.
  */
 export async function submitContact(
   _prev: ContactState,
@@ -24,7 +24,7 @@ export async function submitContact(
 
   const data = parsed.data;
 
-  // Honeypot tripped — accept silently so the bot learns nothing.
+  // Honeypot tripped - accept silently so the bot learns nothing.
   if (data.website) return { status: "sent" };
 
   if (isRateLimited(data.email)) {

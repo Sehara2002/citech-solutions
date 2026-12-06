@@ -1,13 +1,13 @@
 /**
- * Company identity. Single source of truth — change it here and it
+ * Company identity. Single source of truth - change it here and it
  * propagates to nav, footer, metadata, OG cards, JSON-LD, and sitemap.
  */
 export const SITE = {
   name: "CITECH Software Solutions",
   legalName: "CITECH Software Solutions (Pvt) Ltd",
-  tagline: "Software and AI systems, drawn before they're built.",
+  tagline: "Transforming Ideas into Digital Solutions.",
   description:
-    "We design and ship production software and AI systems for teams who need the thing to actually work.",
+    "CITECH Software Solutions designs and develops practical software that simplifies daily work and supports growth.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://citech.live",
   email: "contact@citech.live",
   phone: "+94 71 088 8504",

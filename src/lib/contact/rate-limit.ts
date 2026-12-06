@@ -1,5 +1,5 @@
 /**
- * Per-instance throttle. Resets on deploy and doesn't span regions —
+ * Per-instance throttle. Resets on deploy and doesn't span regions -
  * fine at launch volume. Swap for Vercel KV or Upstash when it matters.
  */
 const seen = new Map<string, number>();

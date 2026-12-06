@@ -9,7 +9,7 @@ import { SERVICES } from "@/data/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Product engineering, applied AI systems, and technical advisory. What we build and how the engagement works.",
+    "Custom software development, web and mobile development, AI and automation, and ongoing support and maintenance.",
 };
 
 export default function ServicesPage() {
@@ -17,8 +17,8 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title="What we build, stated plainly."
-        lede="Two tracks. Most projects touch both, and we'll tell you early if yours only needs one."
+        title="Software built for real business needs."
+        lede="Custom software, web and mobile apps, AI automation, and ongoing support shaped around your workflow."
       />
 
       {SERVICES.map((service, i) => (
@@ -30,13 +30,13 @@ export default function ServicesPage() {
       ))}
 
       <ProcessGrid
-        eyebrow="Engagement"
-        title="How a project actually runs."
+        eyebrow="Not sure what you need?"
+        title="Describe the problem, and we'll help you explore the options."
         tone="ink"
       >
         <FadeIn className="mt-14">
           <Link href="/contact" className="btn btn-ghost">
-            Book a scoping week
+            Start a Project
           </Link>
         </FadeIn>
       </ProcessGrid>

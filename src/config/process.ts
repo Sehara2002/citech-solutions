@@ -1,7 +1,7 @@
 export type Phase = { step: string; title: string; detail: string };
 
 /**
- * A real sequence, so it gets numbers. Nothing else on the site does —
+ * A real sequence, so it gets numbers. Nothing else on the site does -
  * numbering something that isn't ordered is decoration.
  */
 export const PROCESS: Phase[] = [

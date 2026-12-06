@@ -8,9 +8,9 @@ import { SERVICES } from "@/data/services";
 export function ServicesGrid() {
   return (
     <Section>
-      <SectionHeading eyebrow="What we do" title="Two tracks. Often one project." />
+      <SectionHeading eyebrow="What We Do" title="Practical software built for real business needs." />
 
-      <Stagger className="mt-14 grid gap-px bg-line md:grid-cols-3 border border-line">
+      <Stagger className="mt-14 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4 border border-line">
         {SERVICES.map((service) => (
           <StaggerItem key={service.id}>
             <ServiceCard service={service} />

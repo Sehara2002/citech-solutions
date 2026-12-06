@@ -13,20 +13,20 @@ export async function FeaturedWork() {
   return (
     <Section tone="wash">
       <FadeIn>
-        <div className="flex items-end justify-between gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="annotation">Selected work</p>
-            <h2 className="display-lg mt-4">Things that shipped.</h2>
+            <p className="annotation text-signal">Our Work</p>
+            <h2 className="display-lg mt-3">Selected projects.</h2>
           </div>
-          <Link href="/portfolio" className="link annotation shrink-0">
-            All work
+          <Link href="/portfolio" className="btn btn-ghost !py-2.5 !px-4 shrink-0">
+            All work &rarr;
           </Link>
         </div>
       </FadeIn>
 
-      <Stagger className="mt-14 border-t border-line">
+      <Stagger className="mt-12 grid gap-6 md:grid-cols-3">
         {studies.map((study) => (
-          <StaggerItem key={study.slug}>
+          <StaggerItem key={study.slug} className="h-full">
             <CaseStudyLine study={study} />
           </StaggerItem>
         ))}

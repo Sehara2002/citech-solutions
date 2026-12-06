@@ -5,7 +5,7 @@ import type { Lane } from "./lanes";
 
 /**
  * The travelling signal. CSS offset-path, so the reduced-motion rule in
- * base.css can stop it dead — SMIL couldn't.
+ * base.css can stop it dead - SMIL couldn't.
  */
 export function Pulse({ lane }: { lane: Lane }) {
   return (

@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { EASE_OUT_EXPO, VIEWPORT } from "@/config/motion";
 
 /**
- * A hairline draws itself across, then the content appears — the drawing
+ * A hairline draws itself across, then the content appears - the drawing
  * order of a technical sketch: rule first, then label.
  */
 export function Reveal({

@@ -17,10 +17,15 @@ export function StaggerItem({
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: reduce ? 0 : 14 },
+        hidden: {
+          opacity: 0,
+          y: reduce ? 0 : 18,
+          filter: reduce ? "none" : "blur(4px)",
+        },
         shown: {
           opacity: 1,
           y: 0,
+          filter: "blur(0px)",
           transition: { duration: DURATION.base, ease: EASE_OUT_EXPO },
         },
       }}

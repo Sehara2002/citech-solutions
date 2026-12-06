@@ -2,23 +2,23 @@ export type Belief = { claim: string; detail: string };
 
 export const BELIEFS: Belief[] = [
   {
-    claim: "The plan is the product, early on.",
+    claim: "Honesty",
     detail:
-      "Code is cheap to write and expensive to unwrite. We spend the first week making decisions on paper, where changing your mind costs nothing.",
+      "We are clear about what we can deliver, what a project will actually cost, and how long it will take. If a simpler, off-the-shelf tool solves your problem better than custom software, we will tell you before a single line of code is written.",
   },
   {
-    claim: "AI is a tool, not a strategy.",
+    claim: "Quality",
     detail:
-      "Sometimes the honest answer is that a database query and a form will beat a model. We'll say so, even though the model would bill more.",
+      "We build with care and test our work thoroughly before it reaches your users. Clean architecture, typed interfaces, and automated checks mean fewer surprises at launch and software that remains easy to maintain years later.",
   },
   {
-    claim: "If you can't measure it, you're guessing.",
+    claim: "Collaboration",
     detail:
-      "Every AI system we build gets an evaluation harness before it gets a demo. Otherwise 'better' is just a feeling.",
+      "We keep clients involved at every stage - from scoping and design reviews to regular working demos. You never have to guess where a project stands or wait until the end to see what is being built.",
   },
   {
-    claim: "You should be able to fire us.",
+    claim: "Learning",
     detail:
-      "Documentation, runbooks, and a handover session ship with the work. Lock-in is a business model, not a service.",
+      "Technology moves quickly, and so do we. We continuously refine our engineering practices, evaluate new AI and cloud tools against real-world benchmarks, and bring what actually works into our clients' systems.",
   },
 ];
