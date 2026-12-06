@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/fade-in";
 import { HeroParallax } from "@/components/motion/hero-parallax";
@@ -50,7 +51,15 @@ export function Hero() {
             <div className="workflow-preview">
               <div className="workflow-topbar">
                 <div className="workflow-brand">
-                  <span className="workflow-brand-icon" aria-hidden>c</span>
+                  <span className="workflow-brand-icon" aria-hidden="true">
+                    <Image
+                      src="/logo2.png"
+                      alt=""
+                      width={1083}
+                      height={300}
+                      className="h-full w-full object-cover object-left"
+                    />
+                  </span>
                   <span>CITECH <i>/</i> SYSTEMS</span>
                 </div>
                 <span className="workflow-status">

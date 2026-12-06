@@ -720,17 +720,12 @@
   .workflow-brand i { color: #a4b1c0; font-style: normal; }
 
   .workflow-brand-icon {
-    display: grid;
+    display: block;
     width: 1.55rem;
     height: 1.55rem;
-    place-items: center;
+    overflow: hidden;
     border-radius: 0.5rem;
-    background: linear-gradient(135deg, #1766e8, #24bfb6);
-    color: white;
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0;
+    background: white;
   }
 
   .workflow-status {
