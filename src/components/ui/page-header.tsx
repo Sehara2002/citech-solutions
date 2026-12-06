@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { FadeIn } from "@/components/motion/fade-in";
+import { CursorGlow } from "./cursor-glow";
 
 export function PageHeader({
   eyebrow,
@@ -15,7 +16,8 @@ export function PageHeader({
   return (
     <section className="page-hero relative overflow-hidden">
       <div className="page-hero-orb" aria-hidden />
-      <div className="shell relative page-hero-shell">
+      <CursorGlow />
+      <div className="shell relative z-10 page-hero-shell">
         <FadeIn className="page-hero-main">
           <p className="page-hero-kicker">
             <span aria-hidden />

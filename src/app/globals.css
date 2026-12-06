@@ -485,6 +485,22 @@
 
   .back-to-top.is-static { animation: none; }
 
+  .cursor-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+      460px circle at var(--cursor-glow-x, 50%) var(--cursor-glow-y, 50%),
+      rgba(23, 102, 232, 0.2),
+      transparent 72%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .cursor-glow.is-active { opacity: 1; }
+
   .page-hero {
     border-bottom: 1px solid var(--color-line);
     background:
@@ -514,6 +530,8 @@
   .page-hero-orb::after { inset: 26%; }
 
   .page-hero-shell {
+    position: relative;
+    z-index: 1;
     padding-block: clamp(4.5rem, 9vw, 8rem);
   }
 
@@ -586,6 +604,8 @@
   .home-hero-glow::after { inset: 28%; }
 
   .home-hero-inner {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 0.94fr) minmax(25rem, 1.06fr);
     align-items: center;
@@ -930,9 +950,19 @@
 
   .contact-page > .shell { max-width: 82rem; }
 
+  .contact-intro-wrap {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: -1rem -1rem 2.5rem;
+    padding: 1rem;
+    border-radius: 1.25rem;
+  }
+
   .contact-intro {
+    position: relative;
+    z-index: 1;
     max-width: 55rem;
-    margin-bottom: 3.5rem;
   }
 
   .contact-layout {
@@ -1081,6 +1111,20 @@
     background:
       radial-gradient(ellipse at 92% 0%, rgba(36, 191, 182, 0.07), transparent 25rem),
       #f2f6fb;
+  }
+
+  .cms-dashboard-intro {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1rem;
+    margin: -0.75rem -0.75rem 1rem;
+    padding: 0.75rem;
+  }
+
+  .cms-dashboard-intro-content {
+    position: relative;
+    z-index: 1;
   }
 
   .not-found-page {

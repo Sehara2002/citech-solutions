@@ -5,6 +5,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { FadeIn } from "@/components/motion/fade-in";
 import { TagList } from "@/components/ui/tag-list";
+import { CursorGlow } from "@/components/ui/cursor-glow";
 import { Section } from "@/components/ui/section";
 import { getCaseStudies, getCaseStudy } from "@/lib/content/case-studies";
 import { formatDate } from "@/lib/format";
@@ -58,7 +59,8 @@ export default async function CaseStudyPage({ params }: Params) {
       {/* Editorial Hero Header */}
       <section className="content-detail-hero relative overflow-hidden">
         <div className="content-detail-orbit" aria-hidden />
-        <div className="shell relative py-14 md:py-20">
+        <CursorGlow />
+        <div className="shell relative z-10 py-14 md:py-20">
           <FadeIn>
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Link

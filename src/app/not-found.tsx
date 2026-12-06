@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/fade-in";
+import { CursorGlow } from "@/components/ui/cursor-glow";
 
 export default function NotFound() {
   return (
     <section className="not-found-page relative overflow-hidden">
       <div className="not-found-orbit" aria-hidden />
-      <div className="shell relative flex min-h-[72vh] items-center py-20">
+      <CursorGlow />
+      <div className="shell relative z-10 flex min-h-[72vh] items-center py-20">
         <FadeIn className="not-found-content">
           <p className="page-hero-kicker">
             <span aria-hidden />

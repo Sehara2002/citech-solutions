@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/contact-form";
 import { FadeIn } from "@/components/motion/fade-in";
 import { Section } from "@/components/ui/section";
+import { CursorGlow } from "@/components/ui/cursor-glow";
 import { SITE, SOCIALS } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -27,19 +28,22 @@ const DIRECT: Array<{ label: string; value: string; href?: string }> = [
 export default function ContactPage() {
   return (
     <Section flush className="contact-page">
-      <FadeIn className="contact-intro">
-        <p className="page-hero-kicker">
-          <span aria-hidden />
-          Contact
-        </p>
-        <h1 className="display-xl mt-6 max-w-3xl">
-          Let&apos;s make your next idea work.
-        </h1>
-        <p className="lede mt-6 max-w-2xl">
-          Tell us what you&apos;re looking to build. We&apos;ll get back to you
-          within one working day.
-        </p>
-      </FadeIn>
+      <div className="contact-intro-wrap">
+        <CursorGlow />
+        <FadeIn className="contact-intro">
+          <p className="page-hero-kicker">
+            <span aria-hidden />
+            Contact
+          </p>
+          <h1 className="display-xl mt-6 max-w-3xl">
+            Let&apos;s make your next idea work.
+          </h1>
+          <p className="lede mt-6 max-w-2xl">
+            Tell us what you&apos;re looking to build. We&apos;ll get back to you
+            within one working day.
+          </p>
+        </FadeIn>
+      </div>
 
       <div className="contact-layout">
         <FadeIn delay={0.1} x={-24} y={0} className="contact-copy">

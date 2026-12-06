@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/fade-in";
 import { HeroParallax } from "@/components/motion/hero-parallax";
+import { CursorGlow } from "@/components/ui/cursor-glow";
 import { SITE } from "@/config/site";
 
 const STEPS = [
@@ -13,6 +14,7 @@ export function Hero() {
   return (
     <section className="home-hero relative overflow-hidden">
       <div className="home-hero-glow" aria-hidden />
+      <CursorGlow />
       <div className="shell relative home-hero-inner">
         <div className="home-hero-copy">
           <FadeIn delay={0.05}>

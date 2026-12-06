@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { Wordmark } from "@/components/layout/wordmark";
+import { CursorGlow } from "@/components/ui/cursor-glow";
 import { loginCmsAction, type AuthState } from "@/lib/cms/actions";
 
 export function CmsLogin({ configured }: { configured: boolean }) {
@@ -34,7 +35,8 @@ export function CmsLogin({ configured }: { configured: boolean }) {
           className="cms-login-orbit pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full"
           aria-hidden
         />
-        <div className="shell relative flex justify-center">
+        <CursorGlow />
+        <div className="shell relative z-10 flex justify-center">
           <div className="cms-login-card w-full max-w-lg p-7 md:p-10">
             <div className="flex items-center gap-2.5">
               <span className="h-2 w-2 rounded-full bg-signal" aria-hidden />
