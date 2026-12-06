@@ -18,7 +18,6 @@ export const SITE = {
 
 export const SOCIALS = {
   linkedin: "https://www.linkedin.com/company/citech-software-solutions/",
-  github: "https://github.com/CitechSoftwareSolutions",
   facebook: "https://www.facebook.com/share/1Dj3p7mXCM/",
   instagram: "https://www.instagram.com/citech.software?dmpr=MWlvdTV1enhlMG0yYQ==",
 } as const;
