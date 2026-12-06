@@ -5,7 +5,6 @@ import { ProcessGrid } from "@/components/sections/process-grid";
 import { ScopeSelector } from "@/components/sections/scope-selector";
 import { Cta } from "@/components/sections/cta";
 import { Marquee } from "@/components/ui/marquee";
-import { WelcomeCurtain } from "@/components/sections/welcome-curtain";
 
 export const dynamic = "force-dynamic";
 
@@ -13,9 +12,7 @@ export const dynamic = "force-dynamic";
 export default function HomePage() {
   return (
     <>
-      <WelcomeCurtain>
-        <Hero />
-      </WelcomeCurtain>
+      <Hero />
       <Marquee />
       <ServicesGrid />
       <FeaturedWork />

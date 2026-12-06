@@ -26,22 +26,30 @@ const DIRECT: Array<{ label: string; value: string; href?: string }> = [
 
 export default function ContactPage() {
   return (
-    <Section flush>
-      <FadeIn>
-        <p className="annotation">Contact</p>
+    <Section flush className="contact-page">
+      <FadeIn className="contact-intro">
+        <p className="page-hero-kicker">
+          <span aria-hidden />
+          Contact
+        </p>
         <h1 className="display-xl mt-6 max-w-3xl">
-          Let&apos;s talk about your project.
+          Let&apos;s make your next idea work.
         </h1>
+        <p className="lede mt-6 max-w-2xl">
+          Tell us what you&apos;re looking to build. We&apos;ll get back to you
+          within one working day.
+        </p>
       </FadeIn>
 
-      <div className="mt-14 grid gap-14 md:grid-cols-[1fr_1.4fr] md:gap-20 overflow-hidden">
-        <FadeIn delay={0.1} x={-24} y={0}>
+      <div className="contact-layout">
+        <FadeIn delay={0.1} x={-24} y={0} className="contact-copy">
+          <p className="annotation text-signal">A real conversation, no pressure</p>
           <p className="lede">
-            Send us the details of what you&apos;re looking to build. We&apos;ll
-            reply within one working day.
+            Share a little about the challenge, the people it affects, and what
+            a better outcome could look like.
           </p>
 
-          <dl className="mt-10 border-t border-line">
+          <dl className="mt-8 border-t border-line">
             {DIRECT.map((item) => (
               <div
                 key={item.label}
@@ -60,7 +68,11 @@ export default function ContactPage() {
           </dl>
         </FadeIn>
 
-        <FadeIn delay={0.2} x={24} y={0}>
+        <FadeIn delay={0.2} x={24} y={0} className="contact-form-panel">
+          <div className="mb-7">
+            <p className="annotation text-signal">Start a project</p>
+            <h2 className="display-md mt-2">What can we help you solve?</h2>
+          </div>
           <ContactForm />
         </FadeIn>
       </div>

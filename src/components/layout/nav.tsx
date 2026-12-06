@@ -29,17 +29,17 @@ export function Nav() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`site-header sticky top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-paper/88 backdrop-blur-lg shadow-[0_1px_0_var(--color-line)]"
-            : "bg-paper/40 backdrop-blur-sm border-b border-transparent"
+            ? "is-scrolled"
+            : ""
         }`}
       >
-        <nav className="shell flex items-center justify-between h-16 md:h-20">
+        <nav className="shell site-nav">
           <Wordmark />
 
-          <div className="hidden md:flex items-center gap-8">
-            <ul className="flex items-center gap-8">
+          <div className="hidden md:flex desktop-nav-group">
+            <ul className="desktop-nav-links">
               {NAV.map((item) => (
                 <li key={item.href}>
                   <NavLink item={item} active={pathname.startsWith(item.href)} />
@@ -57,7 +57,7 @@ export function Nav() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden annotation"
+          className="menu-toggle md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
           >

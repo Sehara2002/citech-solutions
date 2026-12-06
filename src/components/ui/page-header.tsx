@@ -13,23 +13,18 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-paper via-paper to-wash/40">
-      <div className="absolute inset-0 blueprint opacity-55" aria-hidden />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-16 right-1/4 h-72 w-96 rounded-full bg-signal/5 blur-3xl"
-      />
-
-      <div className="shell relative py-14 md:py-20">
-        <FadeIn>
-          <div className="flex items-center gap-3">
-            <span className="h-px w-6 bg-signal/60" aria-hidden />
-            <p className="annotation text-signal">{eyebrow}</p>
-          </div>
-          <h1 className="display-xl mt-6 max-w-4xl">{title}</h1>
-          {lede && <p className="lede mt-8 max-w-xl">{lede}</p>}
+    <section className="page-hero relative overflow-hidden">
+      <div className="page-hero-orb" aria-hidden />
+      <div className="shell relative page-hero-shell">
+        <FadeIn className="page-hero-main">
+          <p className="page-hero-kicker">
+            <span aria-hidden />
+            {eyebrow}
+          </p>
+          <h1 className="display-xl page-hero-title">{title}</h1>
+          {lede && <p className="lede page-hero-lede">{lede}</p>}
         </FadeIn>
-        {children}
+        {children && <div className="page-hero-children">{children}</div>}
       </div>
     </section>
   );

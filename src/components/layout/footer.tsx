@@ -11,17 +11,18 @@ export function Footer() {
   if (pathname.startsWith("/citech-cms-auth-26")) return null;
 
   return (
-    <footer className="band band-ink">
+    <footer className="site-footer band band-ink">
       <div className="shell">
-        <div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
-          <div>
-            <p className="display-md">{SITE.tagline}</p>
-            <Link href="/contact" className="btn btn-ghost mt-8">
-              Start a Project
+        <div className="footer-main">
+          <div className="footer-brand">
+            <p className="annotation">CITECH SOFTWARE SOLUTIONS</p>
+            <p className="display-lg mt-5">{SITE.tagline}</p>
+            <Link href="/contact" className="btn btn-primary mt-8">
+              Start a conversation <span aria-hidden>&rarr;</span>
             </Link>
           </div>
 
-          <div>
+          <div className="footer-column">
             <p className="annotation mb-4">Pages</p>
             <ul className="space-y-2.5">
               <li>
@@ -45,7 +46,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="footer-column">
             <p className="annotation mb-4">Reach us</p>
             <ul className="space-y-2.5 text-sm text-paper/70">
               <li>
@@ -66,7 +67,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-6 border-t border-paper/15 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="footer-bottom">
           <p className="annotation">
             &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>

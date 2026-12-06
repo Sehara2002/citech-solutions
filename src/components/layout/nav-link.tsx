@@ -9,15 +9,14 @@ export function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   return (
     <Link
       href={item.href}
-      className="annotation transition-colors hover:text-signal"
-      style={active ? { color: "var(--color-ink)" } : undefined}
+      className="site-nav-link"
       aria-current={active ? "page" : undefined}
     >
       {item.label}
       {active && (
         <motion.span
           layoutId="nav-marker"
-          className="block h-px bg-signal mt-1.5"
+          className="nav-active-mark"
           transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
         />
       )}

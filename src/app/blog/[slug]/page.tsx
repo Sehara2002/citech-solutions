@@ -47,14 +47,9 @@ export default async function PostPage({ params }: Params) {
   return (
     <>
       {/* Editorial Article Header */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-paper via-paper to-wash/40">
-        <div className="absolute inset-0 blueprint opacity-55" aria-hidden />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-16 left-1/3 h-72 w-96 rounded-full bg-signal/6 blur-3xl"
-        />
-
-        <div className="shell relative py-12 md:py-18">
+      <section className="content-detail-hero relative overflow-hidden">
+        <div className="content-detail-orbit" aria-hidden />
+        <div className="shell relative py-14 md:py-20">
           <FadeIn className="max-w-3xl">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Link
@@ -69,7 +64,7 @@ export default async function PostPage({ params }: Params) {
               </span>
             </div>
 
-            <h1 className="display-xl mt-7">{post.title}</h1>
+            <h1 className="display-xl content-detail-title mt-7">{post.title}</h1>
             <p className="lede mt-5">{post.summary}</p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-5">
@@ -96,7 +91,7 @@ export default async function PostPage({ params }: Params) {
           </article>
 
           <aside className="min-w-0 space-y-6 lg:sticky lg:top-28">
-            <div className="rounded-sm border border-line bg-wash/50 p-6">
+            <div className="surface-card p-6">
               <p className="annotation text-signal">Work with CITECH</p>
               <h2 className="display-md mt-2">Have a project in mind?</h2>
               <p className="mt-3 text-sm leading-relaxed text-graphite">
@@ -112,7 +107,7 @@ export default async function PostPage({ params }: Params) {
             </div>
 
             {related.length > 0 && (
-              <div className="rounded-sm border border-line bg-paper p-6">
+              <div className="surface-card p-6">
                 <p className="annotation text-graphite">More Notes</p>
                 <div className="mt-4 divide-y divide-line">
                   {related.map((item) => (

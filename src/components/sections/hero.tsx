@@ -1,75 +1,125 @@
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/fade-in";
 import { HeroParallax } from "@/components/motion/hero-parallax";
-import { TextSplit } from "@/components/motion/text-split";
-import { Schematic } from "@/components/schematic/schematic";
 import { SITE } from "@/config/site";
 
-/**
- * The thesis: we draw the system before we build it. So the hero IS the
- * drawing, and the headline sits under it the way a caption would.
- */
+const STEPS = [
+  ["01", "Understand the work"],
+  ["02", "Design around people"],
+  ["03", "Build to grow"],
+];
+
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-paper via-paper to-wash/40">
-      <div className="absolute inset-0 blueprint opacity-70" aria-hidden />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-96 w-[44rem] rounded-full bg-signal/6 blur-3xl"
-      />
-
-      <div className="shell relative pt-6 pb-12 md:pt-10 md:pb-14">
-        <FadeIn delay={0.05} y={8} className="mb-5 flex items-center justify-center gap-3">
-          <span className="h-px w-8 bg-signal/50" aria-hidden />
-          <p className="annotation text-signal">
-            {SITE.tagline}
-          </p>
-          <span className="h-px w-8 bg-signal/50" aria-hidden />
-        </FadeIn>
-
-        <HeroParallax className="mx-auto max-w-3xl">
-          <Schematic />
-        </HeroParallax>
-
-        <div className="mt-8 md:mt-10 grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-end">
-          <h1 className="display-xl !text-[clamp(2.1rem,4.4vw,3.75rem)]">
-            <TextSplit text="Custom software, web and mobile apps" delay={0.6} />
-            <br />
-            <TextSplit text="built around your business." delay={0.75} />
-          </h1>
-
-          <FadeIn delay={1.0}>
-            <p className="lede !text-base md:!text-lg">
-              CITECH Software Solutions designs and develops practical software
-              that simplifies daily work and supports growth.
+    <section className="home-hero relative overflow-hidden">
+      <div className="home-hero-glow" aria-hidden />
+      <div className="shell relative home-hero-inner">
+        <div className="home-hero-copy">
+          <FadeIn delay={0.05}>
+            <p className="hero-kicker">
+              <span className="hero-kicker-dot" aria-hidden />
+              Digital products, thoughtfully built
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <h1 className="home-hero-title">
+              A better way to work,
+              <span> built in software.</span>
+            </h1>
+            <p className="home-hero-lede">
+              {SITE.name} turns complex business needs into clear, reliable
+              software — from custom platforms to practical AI and automation.
+            </p>
+            <div className="home-hero-actions">
               <Link href="/contact" className="btn btn-primary">
-                Start a Project
+                Let&apos;s talk <span aria-hidden>&rarr;</span>
               </Link>
               <Link href="/portfolio" className="btn btn-ghost">
-                Our Work
+                Explore our work
               </Link>
+            </div>
+            <div className="hero-trust-note">
+              <span className="hero-trust-mark" aria-hidden>+</span>
+              Built with your team, not around it.
             </div>
           </FadeIn>
         </div>
 
-        <FadeIn delay={1.15}>
-          <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-line pt-6 md:grid-cols-4">
-            {[
-              ["Understand", "Goals, workflows & requirements"],
-              ["Plan & Design", "Agreed scope & clean architecture"],
-              ["Build & Test", "Developed & verified thoroughly"],
-              ["Launch & Support", "Smooth go-live & ongoing care"],
-            ].map(([stat, label]) => (
-              <div key={stat}>
-                <dt className="font-display text-lg font-bold tracking-tight text-ink">
-                  {stat}
-                </dt>
-                <dd className="mt-1 text-xs text-graphite">{label}</dd>
+        <HeroParallax className="home-hero-art">
+          <FadeIn delay={0.2} y={18}>
+            <div className="workflow-preview">
+              <div className="workflow-topbar">
+                <div className="workflow-brand">
+                  <span className="workflow-brand-icon" aria-hidden>c</span>
+                  <span>CITECH <i>/</i> SYSTEMS</span>
+                </div>
+                <span className="workflow-status">
+                  <span aria-hidden /> Thoughtful by design
+                </span>
               </div>
-            ))}
-          </dl>
+
+              <div className="workflow-content">
+                <div className="workflow-heading">
+                  <div>
+                    <p className="workflow-eyebrow">A connected business</p>
+                    <h2>Work, in sync.</h2>
+                  </div>
+                  <span className="workflow-menu" aria-hidden>•••</span>
+                </div>
+
+                <div className="workflow-map">
+                  <div className="workflow-rail" aria-hidden>
+                    <span />
+                    <span />
+                  </div>
+                  <div className="workflow-node workflow-node-request">
+                    <span className="workflow-node-icon" aria-hidden>↗</span>
+                    <div>
+                      <span className="workflow-node-label">01 / INTAKE</span>
+                      <strong>Customer request</strong>
+                      <small>Captured in one place</small>
+                    </div>
+                    <span className="workflow-node-check" aria-hidden>✓</span>
+                  </div>
+                  <div className="workflow-node workflow-node-process">
+                    <span className="workflow-node-icon" aria-hidden>⌘</span>
+                    <div>
+                      <span className="workflow-node-label">02 / PROCESS</span>
+                      <strong>Smart workflow</strong>
+                      <small>People + automation</small>
+                    </div>
+                    <span className="workflow-node-check" aria-hidden>✓</span>
+                  </div>
+                  <div className="workflow-node workflow-node-team">
+                    <span className="workflow-node-icon" aria-hidden>↗</span>
+                    <div>
+                      <span className="workflow-node-label">03 / OUTCOME</span>
+                      <strong>Your team, in flow</strong>
+                      <small>More room for good work</small>
+                    </div>
+                    <span className="workflow-node-check" aria-hidden>✓</span>
+                  </div>
+                </div>
+
+                <div className="workflow-footer">
+                  <span>DESIGNED FOR REAL OPERATIONS</span>
+                  <div>
+                    <span>Software</span>
+                    <span>AI</span>
+                    <span>Automation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        </HeroParallax>
+
+        <FadeIn delay={0.35} className="home-hero-steps">
+          {STEPS.map(([number, label]) => (
+            <div className="hero-step" key={number}>
+              <span>{number}</span>
+              <p>{label}</p>
+            </div>
+          ))}
+          <p className="hero-location">{SITE.location} <span aria-hidden>↗</span></p>
         </FadeIn>
       </div>
     </section>

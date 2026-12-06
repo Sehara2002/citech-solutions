@@ -451,7 +451,7 @@ export function CmsDashboard({
           </div>
         </div>
       )}
-      <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-lg">
+      <header className="cms-topbar sticky top-0 z-50">
         <div className="shell flex flex-wrap items-center justify-between gap-4 py-3 md:min-h-20 md:py-0">
           <div className="flex items-center gap-3">
             <Wordmark />
@@ -555,7 +555,7 @@ export function CmsDashboard({
         </div>
       </header>
 
-      <section className="min-h-[calc(100svh-8rem)] bg-wash/30 py-8 font-sans md:py-10">
+      <section className="cms-dashboard-stage min-h-[calc(100svh-8rem)] py-8 font-sans md:py-10">
         <div className="shell">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4 md:mb-8">
             <div>
