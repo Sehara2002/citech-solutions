@@ -18,7 +18,7 @@ export function MobileMenu({
         <motion.div
           id="mobile-menu"
           data-lenis-prevent
-          className="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto border-t border-line bg-paper md:hidden"
+          className="fixed inset-x-0 top-[4.5625rem] bottom-0 z-50 overflow-y-auto border-t border-line bg-paper md:hidden"
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}

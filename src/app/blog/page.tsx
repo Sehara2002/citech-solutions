@@ -42,7 +42,7 @@ export default async function BlogPage() {
               <FadeIn>
                 <Link
                   href={`/blog/${featured.slug}`}
-                  className="group relative grid gap-8 rounded-sm border border-line bg-paper p-8 md:grid-cols-[1.35fr_1fr] md:items-center md:p-10 transition-all duration-300 hover:-translate-y-1 hover:border-signal/45 hover:shadow-[0_24px_50px_-20px_rgba(21,80,224,0.16)]"
+                  className="group surface-card relative grid gap-8 p-8 md:grid-cols-[1.35fr_1fr] md:items-center md:p-10 transition-all duration-300 hover:-translate-y-1"
                 >
                   <span
                     aria-hidden

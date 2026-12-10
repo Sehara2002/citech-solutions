@@ -12,7 +12,7 @@ export function CaseStudyRow({
   return (
     <Link
       href={`/portfolio/${study.slug}`}
-      className="group relative flex h-full flex-col justify-between rounded-sm border border-line bg-paper p-7 md:p-9 transition-all duration-300 hover:-translate-y-1.5 hover:border-signal/45 hover:shadow-[0_20px_44px_-18px_rgba(21,80,224,0.16)]"
+      className="group surface-card relative flex h-full flex-col justify-between p-7 md:p-9 transition-all duration-300 hover:-translate-y-1.5"
     >
       <span
         aria-hidden

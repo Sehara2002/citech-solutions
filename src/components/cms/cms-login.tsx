@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { Wordmark } from "@/components/layout/wordmark";
+import { CursorGlow } from "@/components/ui/cursor-glow";
 import { loginCmsAction, type AuthState } from "@/lib/cms/actions";
 
 export function CmsLogin({ configured }: { configured: boolean }) {
@@ -14,7 +15,7 @@ export function CmsLogin({ configured }: { configured: boolean }) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-paper/88 backdrop-blur-lg shadow-[0_1px_0_var(--color-line)]">
+      <header className="cms-topbar sticky top-0 z-50">
         <div className="shell flex items-center justify-between h-16 md:h-20">
           <Wordmark />
           <Link
@@ -28,14 +29,15 @@ export function CmsLogin({ configured }: { configured: boolean }) {
         </div>
       </header>
 
-      <section className="relative flex min-h-[calc(100svh-4rem)] items-center justify-center overflow-hidden bg-wash/25 py-12 font-sans md:min-h-[calc(100svh-5rem)] md:py-16">
-        <div className="absolute inset-0 blueprint opacity-50" aria-hidden />
+      <section className="cms-login-stage relative flex min-h-[calc(100svh-4rem)] items-center justify-center overflow-hidden py-12 font-sans md:min-h-[calc(100svh-5rem)] md:py-16">
+        <div className="cms-login-glow" aria-hidden />
         <div
-          className="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-signal/5 blur-3xl"
+          className="cms-login-orbit pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full"
           aria-hidden
         />
-        <div className="shell relative flex justify-center">
-          <div className="w-full max-w-lg rounded-sm border border-line bg-paper p-7 shadow-[0_24px_60px_-24px_rgba(6,24,46,0.18)] md:p-10">
+        <CursorGlow />
+        <div className="shell relative z-10 flex justify-center">
+          <div className="cms-login-card w-full max-w-lg p-7 md:p-10">
             <div className="flex items-center gap-2.5">
               <span className="h-2 w-2 rounded-full bg-signal" aria-hidden />
               <p className="annotation text-signal">CITECH Studio // CMS</p>

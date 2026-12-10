@@ -3,7 +3,7 @@ import type { Service } from "@/data/services";
 
 export function ServiceCard({ service }: { service: Service }) {
   return (
-    <div className="group relative flex flex-col justify-between bg-paper p-8 md:p-10 h-full transition-all duration-300 hover:-translate-y-1 hover:bg-wash/35 hover:shadow-[0_18px_40px_-15px_rgba(6,24,46,0.12)]">
+    <div className="group surface-card relative flex flex-col justify-between p-8 md:p-10 h-full transition-all duration-300 hover:-translate-y-1 hover:bg-wash/35">
       {/* Top accent bar that draws in on hover */}
       <span
         aria-hidden

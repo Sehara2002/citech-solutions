@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Wordmark } from "@/components/layout/wordmark";
+import { CursorGlow } from "@/components/ui/cursor-glow";
 import type { CaseStudy, Post } from "@/lib/content/types";
 import type { TeamMember } from "@/lib/content/team";
 import {
@@ -451,7 +452,7 @@ export function CmsDashboard({
           </div>
         </div>
       )}
-      <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-lg">
+      <header className="cms-topbar sticky top-0 z-50">
         <div className="shell flex flex-wrap items-center justify-between gap-4 py-3 md:min-h-20 md:py-0">
           <div className="flex items-center gap-3">
             <Wordmark />
@@ -555,15 +556,18 @@ export function CmsDashboard({
         </div>
       </header>
 
-      <section className="min-h-[calc(100svh-8rem)] bg-wash/30 py-8 font-sans md:py-10">
+      <section className="cms-dashboard-stage min-h-[calc(100svh-8rem)] py-8 font-sans md:py-10">
         <div className="shell">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-4 md:mb-8">
-            <div>
-              <p className="annotation text-signal">CITECH Studio / CMS</p>
-              <h1 className="display-md mt-2">Content studio</h1>
-              <p className="mt-2 max-w-xl text-sm text-graphite">
-                Manage notes, case studies, and team profiles from one workspace.
-              </p>
+          <div className="cms-dashboard-intro">
+            <CursorGlow />
+            <div className="cms-dashboard-intro-content mb-7 flex flex-wrap items-end justify-between gap-4 md:mb-8">
+              <div>
+                <p className="annotation text-signal">CITECH Studio / CMS</p>
+                <h1 className="display-md mt-2">Content studio</h1>
+                <p className="mt-2 max-w-xl text-sm text-graphite">
+                  Manage notes, case studies, and team profiles from one workspace.
+                </p>
+              </div>
             </div>
           </div>
 

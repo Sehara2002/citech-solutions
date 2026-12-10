@@ -3,7 +3,7 @@ title: >-
   Building AirLux: Designing an Enterprise AC Sales, Installation & Lifecycle
   Management Platform
 summary: >-
-  Air conditioning businesses don't just sell hardware—they manage multi-year
+  Air conditioning businesses don't just sell hardware - they manage multi-year
   relationships. From the moment a customer browses an AC unit online to site
   inspection, installation, warranty validation, Annual Maintenance Contracts
   (AMC), spare-part logistics, and recurring preventive servicing, a single
@@ -12,9 +12,9 @@ author: CITECH Team
 readingMinutes: 4
 publishedAt: '2026-12-05'
 ---
-Air conditioning businesses don't just sell hardware—they manage multi-year relationships. From the moment a customer browses an AC unit online to site inspection, installation, warranty validation, Annual Maintenance Contracts (AMC), spare-part logistics, and recurring preventive servicing, a single unit's lifecycle spans years.
+Air conditioning businesses don't just sell hardware - they manage multi-year relationships. From the moment a customer browses an AC unit online to site inspection, installation, warranty validation, Annual Maintenance Contracts (AMC), spare-part logistics, and recurring preventive servicing, a single unit's lifecycle spans years.
 
-Yet many HVAC and AC service providers still run on phone calls, paper job cards, and disconnected spreadsheets. That gap was the starting point for **AirLux**—an AC Sales & Service Management System built by **Team Trivon** (Faculty of Information Technology, University of Moratuwa) for **Vave.lk**.
+Yet many HVAC and AC service providers still run on phone calls, paper job cards, and disconnected spreadsheets. That gap was the starting point for **AirLux** - an AC Sales & Service Management System built by **Team Trivon** (Faculty of Information Technology, University of Moratuwa) for **Vave.lk**.
 
 In this post, I'll walk through what AirLux is, the full system architecture, the tech stack powering it, how the end-to-end workflows connect, and what I built across the frontend, backend, security, and cloud deployment layers.
 
@@ -99,7 +99,7 @@ flowchart TD
     end
 
     subgraph Infra["Persistence & External Integrations"]
-        Mongo[(MongoDB Atlas — Mongoose 9)]
+        Mongo[(MongoDB Atlas - Mongoose 9)]
         Firebase["Firebase Auth & Admin SDK (Phone SMS OTP)"]
         Google["Google OAuth 2.0"]
         SMTP["Nodemailer (Transactional HTML Emails)"]
@@ -156,7 +156,7 @@ On boot (`server.js`), the API:
 1. **Mixed-Cart & Dual Checkout:** Customers can add both *Buy Only* and *Buy & Install* items to the same cart. The frontend detects mixed order types, lets customers select items per checkout flow, and initializes atomic order references (`ALX-BO-XXXX` vs. `ALX-BI-XXXX`) on the backend.
 2. **Payment Verification & Audit Trail:** Customers upload bank transfer slips (PDF/PNG/JPG). Finance Officers approve or reject slips with reasons; rejected slips can be re-uploaded without creating duplicate orders. Every financial action is recorded in an immutable Payment Audit Log.
 3. **Inspection-to-Installation Pipeline:** For *Buy & Install* orders, verified inspection payments unlock a 30-day inspection calendar (capped at 4 inspections/day, excluding public holidays). Once the Inspection Team submits site measurements and feasibility notes, the Main Technician requests materials, Finance issues an itemized PDF invoice for customer acceptance, and the Service Team executes the installation.
-4. **Automated Warranty, AMC & Preventive Maintenance:** Completed installations automatically link to a `MaintenanceSchedule`. When a customer raises a service request, the system checks warranty expiration and active AMC coverage to route the job as warranty-covered, AMC preventive maintenance, or paid repair—building a permanent service history for each AC unit.
+4. **Automated Warranty, AMC & Preventive Maintenance:** Completed installations automatically link to a `MaintenanceSchedule`. When a customer raises a service request, the system checks warranty expiration and active AMC coverage to route the job as warranty-covered, AMC preventive maintenance, or paid repair - building a permanent service history for each AC unit.
 
 ---
 
@@ -181,7 +181,7 @@ As a full-stack developer on Team Trivon, my work focused on **platform security
 
 ### 4. Backend Modularization, Seeding & Cross-Portal Stabilization
 - Restructured the backend into clean domain modules with centralized route mounting and created database seeding scripts for users, products, orders, and system configurations.
-- Led cross-portal UI/UX standardization and contract alignment across the Manager, Inventory Manager, Dispatch/Logistics, and Technician portals—unifying the AirLux emerald/forest design palette, `PortalIconsModule`, accessible `alertdialog` confirmation safeguards, and mobile-responsive layouts across all role portals.
+- Led cross-portal UI/UX standardization and contract alignment across the Manager, Inventory Manager, Dispatch/Logistics, and Technician portals - unifying the AirLux emerald/forest design palette, `PortalIconsModule`, accessible `alertdialog` confirmation safeguards, and mobile-responsive layouts across all role portals.
 - Configured **Azure Static Web Apps** and **Azure App Service** GitHub Actions CI/CD pipelines to automate production builds, hosting checks, and deployments.
 
 ---
