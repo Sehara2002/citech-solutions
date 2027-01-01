@@ -1241,6 +1241,8 @@
 }
 
 .featured-project-card__top {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -1269,8 +1271,8 @@
 .featured-project-card__year { margin-left: auto; }
 
 .featured-project-card__identity {
-  padding-block: 2rem 1.5rem;
-  transition: transform 0.45s var(--ease-out-expo);
+  position: absolute;
+  inset: 5rem 1.5rem auto;
 }
 
 .featured-project-card__client {
@@ -1280,6 +1282,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  transition: opacity 0.18s ease 0.3s;
 }
 
 .featured-project-card__title {
@@ -1289,7 +1292,7 @@
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.12;
-  transition: color 0.25s ease;
+  transition: color 0.25s ease, font-size 0.35s var(--ease-out-expo);
 }
 
 .featured-project-card:hover .featured-project-card__title,
@@ -1297,9 +1300,20 @@
   color: var(--color-signal);
 }
 
-.featured-project-card:hover .featured-project-card__identity,
-.featured-project-card:focus-visible .featured-project-card__identity {
-  transform: translateY(-7.5rem);
+@media (hover: hover) {
+  .featured-project-card:hover .featured-project-card__client,
+  .featured-project-card:focus-visible .featured-project-card__client {
+    opacity: 0;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+    transition: none;
+  }
+
+  .featured-project-card:hover .featured-project-card__title,
+  .featured-project-card:focus-visible .featured-project-card__title {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+  }
 }
 
 .featured-project-card__glass {
@@ -1353,8 +1367,9 @@
     min-height: 24rem;
   }
 
-  .featured-project-card:focus-visible .featured-project-card__identity {
-    transform: none;
+  .featured-project-card__identity {
+    position: static;
+    padding-block: 2rem 1.5rem;
   }
 
   .featured-project-card__glass {
