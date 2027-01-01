@@ -8,7 +8,6 @@ import {
   useState,
 } from "react";
 import type {
-  FocusEvent as ReactFocusEvent,
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from "react";
@@ -30,18 +29,16 @@ export function FeaturedProjectCarousel({ projects }: Props) {
   const carouselId = useId();
   const viewportRef = useRef<HTMLDivElement>(null);
   const groupRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const slideRefs = useRef<Array<Array<HTMLDivElement | null>>>([[], []]);
+  const slideRefs = useRef<Array<Array<HTMLDivElement | null>>>([]);
   const activeIndexRef = useRef(0);
   const dragRef = useRef<DragState | null>(null);
   const suppressClickRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-  const [hasFocus, setHasFocus] = useState(false);
+  const [groupCount, setGroupCount] = useState(2);
   const [isInteracting, setIsInteracting] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
-  const isPaused =
-    isHovered || hasFocus || isInteracting || prefersReducedMotion;
+  const isPaused = isInteracting || prefersReducedMotion;
 
   const updateActiveIndex = useCallback(
     (index: number) => {
@@ -135,6 +132,28 @@ export function FeaturedProjectCarousel({ projects }: Props) {
   }, [handleScroll]);
 
   useEffect(() => {
+    const viewport = viewportRef.current;
+    const group = groupRefs.current[0];
+    if (!viewport || !group || projects.length < 2) return;
+
+    const updateGroupCount = () => {
+      const groupWidth = group.getBoundingClientRect().width;
+      if (groupWidth === 0) return;
+      const nextCount = Math.max(
+        2,
+        Math.ceil(viewport.clientWidth / groupWidth) + 1,
+      );
+      setGroupCount((current) => current === nextCount ? current : nextCount);
+    };
+
+    updateGroupCount();
+    const observer = new ResizeObserver(updateGroupCount);
+    observer.observe(viewport);
+    observer.observe(group);
+    return () => observer.disconnect();
+  }, [projects.length]);
+
+  useEffect(() => {
     if (isPaused || projects.length < 2) return;
 
     let frame = 0;
@@ -219,23 +238,12 @@ export function FeaturedProjectCarousel({ projects }: Props) {
     suppressClickRef.current = false;
   };
 
-  const handleBlurCapture = (event: ReactFocusEvent<HTMLDivElement>) => {
-    const nextTarget = event.relatedTarget;
-    if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
-      setHasFocus(false);
-    }
-  };
-
   return (
     <div
       className="selected-projects-carousel mt-12"
       role="region"
       aria-roledescription="carousel"
       aria-label="Selected project cards"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocusCapture={() => setHasFocus(true)}
-      onBlurCapture={handleBlurCapture}
       onPointerDown={() => setIsInteracting(true)}
       onPointerUp={() => setIsInteracting(false)}
       onPointerCancel={() => setIsInteracting(false)}
@@ -252,39 +260,43 @@ export function FeaturedProjectCarousel({ projects }: Props) {
         onClickCapture={handleClickCapture}
       >
         <div className="selected-projects-track">
-          {[false, true].map((decorative, groupIndex) => (
-            <div
-              className="selected-projects-group"
-              key={decorative ? "duplicate" : "projects"}
-              aria-hidden={decorative || undefined}
-              ref={(element) => {
-                groupRefs.current[groupIndex] = element;
-              }}
-            >
-              {projects.map((project, index) => (
-                <div
-                  className="selected-projects-slide"
-                  key={project.slug}
-                  ref={(element) => {
-                    slideRefs.current[groupIndex][index] = element;
-                  }}
-                  role={decorative ? undefined : "group"}
-                  aria-roledescription={decorative ? undefined : "slide"}
-                  aria-label={
-                    decorative
-                      ? undefined
-                      : `${index + 1} of ${projects.length}: ${project.title}`
-                  }
-                >
-                  <FeaturedProjectCard
-                    study={project}
-                    index={index}
-                    decorative={decorative}
-                  />
-                </div>
-              ))}
-            </div>
-          ))}
+          {Array.from({ length: groupCount }, (_, groupIndex) => {
+            const decorative = groupIndex > 0;
+            return (
+              <div
+                className="selected-projects-group"
+                key={decorative ? `duplicate-${groupIndex}` : "projects"}
+                aria-hidden={decorative || undefined}
+                ref={(element) => {
+                  groupRefs.current[groupIndex] = element;
+                }}
+              >
+                {projects.map((project, index) => (
+                  <div
+                    className="selected-projects-slide"
+                    key={project.slug}
+                    ref={(element) => {
+                      slideRefs.current[groupIndex] ??= [];
+                      slideRefs.current[groupIndex][index] = element;
+                    }}
+                    role={decorative ? undefined : "group"}
+                    aria-roledescription={decorative ? undefined : "slide"}
+                    aria-label={
+                      decorative
+                        ? undefined
+                        : `${index + 1} of ${projects.length}: ${project.title}`
+                    }
+                  >
+                    <FeaturedProjectCard
+                      study={project}
+                      index={index}
+                      decorative={decorative}
+                    />
+                  </div>
+                ))}
+              </div>
+            );
+          })}
         </div>
       </div>
 
