@@ -94,7 +94,7 @@ export async function saveNoteAction(
   if (!parsed.success) {
     return {
       ok: false,
-      message: parsed.error.issues[0]?.message ?? "Invalid note fields.",
+      message: parsed.error.issues[0]?.message ?? "Invalid blog fields.",
     };
   }
 
@@ -104,11 +104,11 @@ export async function saveNoteAction(
     revalidatePath(`/blog/${slug}`);
     revalidatePath("/sitemap.xml");
     revalidatePath("/citech-cms-auth-26");
-    return { ok: true, message: "Note saved.", slug };
+    return { ok: true, message: "Blog saved.", slug };
   } catch (err) {
     return {
       ok: false,
-      message: err instanceof Error ? err.message : "Failed to save note.",
+      message: err instanceof Error ? err.message : "Failed to save blog.",
     };
   }
 }
@@ -124,11 +124,11 @@ export async function deleteNoteAction(slug: string): Promise<ActionResult> {
     revalidatePath(`/blog/${slug}`);
     revalidatePath("/sitemap.xml");
     revalidatePath("/citech-cms-auth-26");
-    return { ok: true, message: "Note deleted." };
+    return { ok: true, message: "Blog deleted." };
   } catch (err) {
     return {
       ok: false,
-      message: err instanceof Error ? err.message : "Failed to delete note.",
+      message: err instanceof Error ? err.message : "Failed to delete blog.",
     };
   }
 }

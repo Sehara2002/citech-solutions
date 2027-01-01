@@ -10,10 +10,10 @@ export function ServicesGrid() {
     <Section>
       <SectionHeading eyebrow="What We Do" title="Practical software built for real business needs." />
 
-      <Stagger className="mt-14 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4 border border-line">
-        {SERVICES.map((service) => (
+      <Stagger className="mt-14 grid gap-x-10 gap-y-12 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
+        {SERVICES.map((service, i) => (
           <StaggerItem key={service.id}>
-            <ServiceCard service={service} />
+            <ServiceCard service={service} index={i} />
           </StaggerItem>
         ))}
       </Stagger>

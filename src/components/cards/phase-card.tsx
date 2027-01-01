@@ -10,15 +10,9 @@ export function PhaseCard({
   const onInk = tone === "ink";
 
   return (
-    <div
-      className={`group relative rounded-sm border p-6 transition-all duration-300 hover:-translate-y-1 ${
-        onInk
-          ? "border-paper/12 bg-paper/[0.03] hover:border-pulse/50 hover:bg-paper/[0.06]"
-          : "border-line bg-paper hover:border-signal/40 hover:shadow-[0_14px_32px_-12px_rgba(6,24,46,0.08)]"
-      }`}
-    >
+    <div className="group relative pt-1">
       <div
-        className={`h-[2px] w-10 transition-all duration-300 group-hover:w-full ${
+        className={`h-[2px] w-10 rounded-full transition-all duration-300 group-hover:w-full ${
           onInk ? "bg-pulse" : "bg-signal"
         }`}
       />

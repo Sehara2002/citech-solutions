@@ -13,7 +13,7 @@ import { formatDate } from "@/lib/format";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Notes",
+  title: "Blogs",
   description:
     "Practical articles from the CITECH team on software development and technology.",
 };
@@ -25,7 +25,7 @@ export default async function BlogPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Notes"
+        eyebrow="Blogs"
         title="Ideas, Insights and Perspectives"
         lede="Practical articles from the CITECH team on software development and technology."
       />
@@ -52,7 +52,7 @@ export default async function BlogPage() {
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
                       <span className="rounded-sm border border-signal/25 bg-wash px-2.5 py-1 annotation text-signal">
-                        Latest Note
+                        Latest Blog
                       </span>
                       <span className="annotation text-graphite">
                         {formatDate(featured.publishedAt)} &middot;{" "}

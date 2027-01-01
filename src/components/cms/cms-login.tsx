@@ -45,7 +45,7 @@ export function CmsLogin({ configured }: { configured: boolean }) {
 
             <h1 className="display-md mt-5">Sign in to manage content.</h1>
             <p className="mt-3 text-sm leading-relaxed text-graphite">
-              Publish, edit, and organize notes, case studies, and team profiles.
+              Publish, edit, and organize blogs, case studies, and team profiles.
             </p>
 
             {!configured && (

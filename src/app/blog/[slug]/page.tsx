@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: post.title,
       description: post.summary,
       publishedTime: post.publishedAt,
-      images: [`/api/og?title=${encodeURIComponent(post.title)}&kind=Note`],
+      images: [`/api/og?title=${encodeURIComponent(post.title)}&kind=Blog`],
     },
   };
 }
@@ -59,7 +59,7 @@ export default async function PostPage({ params }: Params) {
                 className="inline-flex items-center gap-2 annotation text-signal hover:underline"
               >
                 <span>&larr;</span>
-                <span>All notes</span>
+                <span>All blogs</span>
               </Link>
               <span className="rounded-sm border border-line bg-wash px-2.5 py-1 annotation text-graphite">
                 {post.readingMinutes} min read
@@ -110,7 +110,7 @@ export default async function PostPage({ params }: Params) {
 
             {related.length > 0 && (
               <div className="surface-card p-6">
-                <p className="annotation text-graphite">More Notes</p>
+                <p className="annotation text-graphite">More blogs</p>
                 <div className="mt-4 divide-y divide-line">
                   {related.map((item) => (
                     <Link

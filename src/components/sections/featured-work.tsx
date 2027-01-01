@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/fade-in";
-import { Stagger } from "@/components/motion/stagger";
-import { StaggerItem } from "@/components/motion/stagger-item";
-import { CaseStudyLine } from "@/components/cards/case-study-line";
+import { FeaturedProjectCarousel } from "@/components/sections/featured-project-carousel";
 import { Section } from "@/components/ui/section";
 import { getFeaturedCaseStudies } from "@/lib/content/case-studies";
 
@@ -24,13 +22,16 @@ export async function FeaturedWork() {
         </div>
       </FadeIn>
 
-      <Stagger className="mt-12 grid gap-6 md:grid-cols-3">
-        {studies.map((study) => (
-          <StaggerItem key={study.slug} className="h-full">
-            <CaseStudyLine study={study} />
-          </StaggerItem>
-        ))}
-      </Stagger>
+      <FeaturedProjectCarousel
+        projects={studies.map(({ slug, title, client, summary, discipline, year }) => ({
+          slug,
+          title,
+          client,
+          summary,
+          discipline,
+          year,
+        }))}
+      />
     </Section>
   );
 }

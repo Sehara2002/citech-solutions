@@ -232,7 +232,7 @@ export function ScopeSelector() {
       ref={sectionRef}
       className="band relative md:h-[250vh] !py-0"
     >
-      <div className="md:sticky md:top-20 md:h-[calc(100svh-5rem)] flex flex-col justify-center py-10 md:py-6">
+      <div className="md:sticky md:top-20 md:min-h-[calc(100svh-5rem)] flex flex-col justify-center py-10 md:py-6">
         <div className="shell">
           {/* Top split header bar */}
           <div className="grid gap-4 border-b border-line pb-6 md:grid-cols-2 md:items-end md:gap-12">
@@ -316,7 +316,7 @@ export function ScopeSelector() {
                     {active.summary}
                   </p>
 
-                  <div className="mt-4 rounded-sm border border-line bg-wash/50 p-3.5 max-w-md">
+                  <div className="mt-4 border-l-2 border-signal pl-4 py-0.5 max-w-md">
                     <p className="annotation text-signal">Week 1 output</p>
                     <p className="mt-1 text-sm text-ink">{active.weekOne}</p>
                   </div>

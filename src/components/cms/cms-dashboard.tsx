@@ -65,7 +65,7 @@ function emptyNote(): NoteDraft {
     author: "CITECH Team",
     readingMinutes: 4,
     publishedAt: todayIso(),
-    body: "## Overview\n\nWrite your note here in Markdown/MDX.\n",
+    body: "## Overview\n\nWrite your blog post here in Markdown/MDX.\n",
   };
 }
 
@@ -183,9 +183,9 @@ export function CmsDashboard({
       .includes(normalizedSearch),
   );
   const sectionName =
-    tab === "notes" ? "notes" : tab === "work" ? "case studies" : "team members";
+    tab === "notes" ? "blogs" : tab === "work" ? "case studies" : "team members";
   const sectionTitle =
-    tab === "notes" ? "Notes" : tab === "work" ? "Case studies" : "Team members";
+    tab === "notes" ? "Blogs" : tab === "work" ? "Case studies" : "Team members";
   const sectionCount =
     tab === "notes"
       ? initialPosts.length
@@ -194,7 +194,7 @@ export function CmsDashboard({
         : initialTeam.length;
   const editorTitle =
     tab === "notes"
-      ? "Note details"
+      ? "Blog details"
       : tab === "work"
         ? "Case study details"
         : "Team member details";
@@ -504,7 +504,7 @@ export function CmsDashboard({
                     : "text-graphite hover:text-ink"
                 }`}
               >
-                Notes ({initialPosts.length})
+                Blogs ({initialPosts.length})
               </button>
               <button
                 type="button"
@@ -550,7 +550,7 @@ export function CmsDashboard({
               disabled={isPending}
               className="btn btn-primary !py-2 !px-3.5 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              + New {tab === "notes" ? "Note" : tab === "work" ? "Case study" : "Member"}
+              + New {tab === "notes" ? "Blog" : tab === "work" ? "Case study" : "Member"}
             </button>
           </div>
         </div>
@@ -565,7 +565,7 @@ export function CmsDashboard({
                 <p className="annotation text-signal">CITECH Studio / CMS</p>
                 <h1 className="display-md mt-2">Content studio</h1>
                 <p className="mt-2 max-w-xl text-sm text-graphite">
-                  Manage notes, case studies, and team profiles from one workspace.
+                  Manage blogs, case studies, and team profiles from one workspace.
                 </p>
               </div>
             </div>
@@ -617,10 +617,10 @@ export function CmsDashboard({
               >
                 {tab === "notes" ? (
                   initialPosts.length === 0 ? (
-                    <p className="p-4 text-sm text-graphite">No notes yet.</p>
+                    <p className="p-4 text-sm text-graphite">No blogs yet.</p>
                   ) : filteredPosts.length === 0 ? (
                     <p className="p-4 text-sm text-graphite">
-                      No notes found for {searchQuery}.
+                      No blogs found for {searchQuery}.
                     </p>
                   ) : (
                     filteredPosts.map((post) => {
@@ -878,7 +878,7 @@ export function CmsDashboard({
                       disabled={isPending || !noteIsDirty}
                       className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      {isPending ? "Saving..." : "Save Note"}
+                      {isPending ? "Saving..." : "Save Blog"}
                     </button>
                     {noteDraft.originalSlug && (
                       <Link
@@ -917,7 +917,7 @@ export function CmsDashboard({
                           onClick={() => setConfirmDelete(true)}
                           className="annotation text-red-600 hover:underline cursor-pointer"
                         >
-                          Delete note
+                          Delete blog
                         </button>
                       )}
                     </div>
