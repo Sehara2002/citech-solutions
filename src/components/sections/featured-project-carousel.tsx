@@ -29,17 +29,19 @@ type DragState = {
 export function FeaturedProjectCarousel({ projects }: Props) {
   const carouselId = useId();
   const viewportRef = useRef<HTMLDivElement>(null);
-  const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const groupRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const slideRefs = useRef<Array<Array<HTMLDivElement | null>>>([[], []]);
   const activeIndexRef = useRef(0);
   const dragRef = useRef<DragState | null>(null);
   const suppressClickRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
+  const [isInteracting, setIsInteracting] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [hasManualControl, setHasManualControl] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
-  const isPaused = isHovered || hasFocus;
+  const isPaused =
+    isHovered || hasFocus || isInteracting || prefersReducedMotion;
 
   const updateActiveIndex = useCallback(
     (index: number) => {
@@ -60,41 +62,54 @@ export function FeaturedProjectCarousel({ projects }: Props) {
     let nearestIndex = 0;
     let nearestDistance = Number.POSITIVE_INFINITY;
 
-    slideRefs.current.forEach((slide, index) => {
-      if (!slide) return;
-      const slideCenter =
-        slide.getBoundingClientRect().left + slide.clientWidth / 2;
-      const distance = Math.abs(viewportCenter - slideCenter);
-      if (distance < nearestDistance) {
-        nearestDistance = distance;
-        nearestIndex = index;
-      }
+    slideRefs.current.forEach((group) => {
+      group.forEach((slide, index) => {
+        if (!slide) return;
+        const slideCenter =
+          slide.getBoundingClientRect().left + slide.clientWidth / 2;
+        const distance = Math.abs(viewportCenter - slideCenter);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearestIndex = index;
+        }
+      });
     });
 
     return nearestIndex;
   }, []);
 
   const goToIndex = useCallback(
-    (index: number, manual = false) => {
+    (index: number) => {
       const viewport = viewportRef.current;
       if (!viewport || projects.length === 0) return;
 
       const nextIndex = ((index % projects.length) + projects.length) % projects.length;
-      const slide = slideRefs.current[nextIndex];
-      if (!slide) return;
-
       const viewportRect = viewport.getBoundingClientRect();
-      const slideRect = slide.getBoundingClientRect();
-      const left =
-        viewport.scrollLeft +
-        slideRect.left -
-        viewportRect.left -
-        (viewport.clientWidth - slide.clientWidth) / 2;
+      const currentScrollLeft = viewport.scrollLeft;
+      let targetLeft: number | null = null;
+
+      slideRefs.current.forEach((group) => {
+        const slide = group[nextIndex];
+        if (!slide) return;
+        const slideRect = slide.getBoundingClientRect();
+        const left =
+          currentScrollLeft +
+          slideRect.left -
+          viewportRect.left -
+          (viewport.clientWidth - slide.clientWidth) / 2;
+        if (
+          targetLeft === null ||
+          Math.abs(left - currentScrollLeft) <
+            Math.abs(targetLeft - currentScrollLeft)
+        ) {
+          targetLeft = left;
+        }
+      });
+      if (targetLeft === null) return;
 
       updateActiveIndex(nextIndex);
-      if (manual) setHasManualControl(true);
       viewport.scrollTo({
-        left,
+        left: targetLeft,
         behavior: prefersReducedMotion ? "auto" : "smooth",
       });
     },
@@ -120,27 +135,31 @@ export function FeaturedProjectCarousel({ projects }: Props) {
   }, [handleScroll]);
 
   useEffect(() => {
-    if (
-      isPaused ||
-      hasManualControl ||
-      prefersReducedMotion ||
-      projects.length < 2
-    ) {
-      return;
-    }
+    if (isPaused || projects.length < 2) return;
 
-    const interval = window.setInterval(() => {
-      goToIndex(activeIndexRef.current + 1);
-    }, 6500);
+    let frame = 0;
+    let previousTime = 0;
+    const advance = (time: number) => {
+      const viewport = viewportRef.current;
+      const group = groupRefs.current[0];
+      const loopWidth = group?.getBoundingClientRect().width ?? 0;
+      if (viewport && loopWidth > 0 && previousTime > 0) {
+        const elapsed = Math.min(time - previousTime, 32);
+        viewport.scrollLeft += (elapsed * loopWidth) / 42000;
+        if (viewport.scrollLeft >= loopWidth) {
+          viewport.scrollLeft -= loopWidth;
+        }
+      }
+      previousTime = time;
+      frame = window.requestAnimationFrame(advance);
+    };
 
-    return () => window.clearInterval(interval);
-  }, [goToIndex, hasManualControl, isPaused, prefersReducedMotion, projects.length]);
+    frame = window.requestAnimationFrame(advance);
+    return () => window.cancelAnimationFrame(frame);
+  }, [isPaused, projects.length]);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse" || event.button !== 0) {
-      setHasManualControl(true);
-      return;
-    }
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
 
     const viewport = viewportRef.current;
     if (!viewport) return;
@@ -163,7 +182,6 @@ export function FeaturedProjectCarousel({ projects }: Props) {
       drag.didMove = true;
       event.currentTarget.setPointerCapture(event.pointerId);
       setIsDragging(true);
-      setHasManualControl(true);
     }
 
     if (drag.didMove) {
@@ -188,8 +206,10 @@ export function FeaturedProjectCarousel({ projects }: Props) {
   };
 
   const handlePointerCancel = () => {
+    const drag = dragRef.current;
     dragRef.current = null;
     setIsDragging(false);
+    if (drag?.didMove) goToIndex(getNearestSlideIndex());
   };
 
   const handleClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
@@ -216,6 +236,9 @@ export function FeaturedProjectCarousel({ projects }: Props) {
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setHasFocus(true)}
       onBlurCapture={handleBlurCapture}
+      onPointerDown={() => setIsInteracting(true)}
+      onPointerUp={() => setIsInteracting(false)}
+      onPointerCancel={() => setIsInteracting(false)}
     >
       <div
         id={carouselId}
@@ -229,18 +252,37 @@ export function FeaturedProjectCarousel({ projects }: Props) {
         onClickCapture={handleClickCapture}
       >
         <div className="selected-projects-track">
-          {projects.map((project, index) => (
+          {[false, true].map((decorative, groupIndex) => (
             <div
-              className="selected-projects-slide"
-              key={project.slug}
+              className="selected-projects-group"
+              key={decorative ? "duplicate" : "projects"}
+              aria-hidden={decorative || undefined}
               ref={(element) => {
-                slideRefs.current[index] = element;
+                groupRefs.current[groupIndex] = element;
               }}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${index + 1} of ${projects.length}: ${project.title}`}
             >
-              <FeaturedProjectCard study={project} index={index} />
+              {projects.map((project, index) => (
+                <div
+                  className="selected-projects-slide"
+                  key={project.slug}
+                  ref={(element) => {
+                    slideRefs.current[groupIndex][index] = element;
+                  }}
+                  role={decorative ? undefined : "group"}
+                  aria-roledescription={decorative ? undefined : "slide"}
+                  aria-label={
+                    decorative
+                      ? undefined
+                      : `${index + 1} of ${projects.length}: ${project.title}`
+                  }
+                >
+                  <FeaturedProjectCard
+                    study={project}
+                    index={index}
+                    decorative={decorative}
+                  />
+                </div>
+              ))}
             </div>
           ))}
         </div>
@@ -248,16 +290,6 @@ export function FeaturedProjectCarousel({ projects }: Props) {
 
       {projects.length > 1 && (
         <div className="selected-projects-controls">
-          <button
-            type="button"
-            className="selected-projects-arrow"
-            aria-label="Previous project"
-            aria-controls={carouselId}
-            onClick={() => goToIndex(activeIndexRef.current - 1, true)}
-          >
-            <span aria-hidden="true">&larr;</span>
-          </button>
-
           <div className="selected-projects-dots" role="group" aria-label="Choose a project">
             {projects.map((project, index) => (
               <button
@@ -267,20 +299,10 @@ export function FeaturedProjectCarousel({ projects }: Props) {
                 aria-label={`Go to project ${index + 1}: ${project.title}`}
                 aria-current={activeIndex === index}
                 aria-controls={carouselId}
-                onClick={() => goToIndex(index, true)}
+                onClick={() => goToIndex(index)}
               />
             ))}
           </div>
-
-          <button
-            type="button"
-            className="selected-projects-arrow"
-            aria-label="Next project"
-            aria-controls={carouselId}
-            onClick={() => goToIndex(activeIndexRef.current + 1, true)}
-          >
-            <span aria-hidden="true">&rarr;</span>
-          </button>
         </div>
       )}
     </div>

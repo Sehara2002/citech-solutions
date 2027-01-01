@@ -1164,8 +1164,6 @@
 .selected-projects-viewport {
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 1.5rem;
   scrollbar-width: none;
   cursor: grab;
   user-select: none;
@@ -1182,51 +1180,26 @@
   --project-slide-width: clamp(19rem, 30vw, 25rem);
   display: flex;
   width: max-content;
+  padding-right: 1.25rem;
+}
+
+.selected-projects-group {
+  display: flex;
+  flex: 0 0 auto;
   gap: 1.25rem;
-  padding-inline: max(0px, calc((100% - var(--project-slide-width)) / 2));
+  padding-right: 1.25rem;
 }
 
 .selected-projects-slide {
   width: var(--project-slide-width);
   flex: 0 0 auto;
-  scroll-snap-align: center;
 }
 
 .selected-projects-controls {
-  display: grid;
-  grid-template-columns: 2.75rem 1fr 2.75rem;
+  display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: center;
   margin-top: 1.25rem;
-}
-
-.selected-projects-arrow {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border: 1px solid rgba(23, 102, 232, 0.18);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  color: var(--color-signal);
-  cursor: pointer;
-  transition:
-    transform 0.25s var(--ease-out-expo),
-    color 0.25s ease,
-    background-color 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.selected-projects-arrow:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-signal);
-  background: var(--color-signal);
-  color: var(--color-paper);
-}
-
-.selected-projects-arrow span {
-  font-size: 1.25rem;
-  line-height: 1;
 }
 
 .selected-projects-dots {

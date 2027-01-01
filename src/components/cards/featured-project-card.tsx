@@ -9,15 +9,19 @@ export type FeaturedProject = Pick<
 export function FeaturedProjectCard({
   study,
   index,
+  decorative = false,
 }: {
   study: FeaturedProject;
   index: number;
+  decorative?: boolean;
 }) {
   return (
     <Link
       href={`/portfolio/${study.slug}`}
       className="featured-project-card group"
       draggable={false}
+      tabIndex={decorative ? -1 : undefined}
+      aria-hidden={decorative || undefined}
     >
       <div className="featured-project-card__top">
         <span className="featured-project-card__number">0{index + 1}</span>
