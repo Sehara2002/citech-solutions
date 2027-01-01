@@ -37,7 +37,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## CMS content storage
 
-The CMS stores notes, portfolio entries, and team data in a private Cloudflare R2 bucket. Configure these server-side environment variables locally in `.env.local` and in your production hosting environment:
+The CMS stores blog posts, portfolio entries, and team data in a private Cloudflare R2 bucket. Configure these server-side environment variables locally in `.env.local` and in your production hosting environment:
 
 - `R2_ENDPOINT`
 - `R2_BUCKET_NAME`

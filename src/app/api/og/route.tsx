@@ -3,7 +3,7 @@ import { SITE } from "@/config/site";
 
 /**
  * Dynamic Open Graph cards, same palette as the site.
- * Try it: /api/og?title=Hello&kind=Note
+ * Try it: /api/og?title=Hello&kind=Blog
  */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

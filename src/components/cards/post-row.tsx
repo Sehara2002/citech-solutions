@@ -38,7 +38,7 @@ export function PostRow({ post }: { post: Post }) {
           aria-hidden
           className="annotation text-signal inline-flex items-center gap-1.5 transition-all duration-200 group-hover:gap-2.5"
         >
-          <span>Read note</span>
+          <span>Read blog</span>
           <span>&rarr;</span>
         </span>
       </div>
