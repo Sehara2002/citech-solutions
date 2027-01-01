@@ -15,7 +15,7 @@ export function ServiceDetail({
     <Section id={service.id} tone={tone}>
       <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
         <FadeIn>
-          <span className="inline-flex items-center rounded-sm border border-signal/20 bg-paper px-2.5 py-1 annotation text-signal">
+          <span className="inline-flex items-center rounded-full bg-wash px-3 py-1 annotation text-signal">
             {service.track}
           </span>
           <h2 className="display-lg mt-5">{service.title}</h2>

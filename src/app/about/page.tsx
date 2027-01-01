@@ -59,9 +59,9 @@ export default async function AboutPage() {
 
         <FadeIn
           delay={0.2}
-          className="mt-12 grid gap-8 border-t border-line pt-10 md:grid-cols-2"
+          className="mt-12 grid gap-10 border-t border-line pt-10 md:grid-cols-2 md:gap-14"
         >
-          <div className="rounded-sm border border-line bg-paper p-6 md:p-8 shadow-[0_12px_32px_-20px_rgba(6,24,46,0.08)]">
+          <div className="border-t-2 border-signal/35 pt-6">
             <p className="annotation text-signal">Our Mission</p>
             <h2 className="display-md mt-3">
               To help businesses work better through reliable, easy-to-use
@@ -74,7 +74,7 @@ export default async function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-sm border border-line bg-paper p-6 md:p-8 shadow-[0_12px_32px_-20px_rgba(6,24,46,0.08)]">
+          <div className="border-t-2 border-pulse/50 pt-6">
             <p className="annotation text-signal">Our Vision</p>
             <h2 className="display-md mt-3">
               To be a trusted technology partner for businesses in Sri Lanka and
@@ -108,10 +108,10 @@ export default async function AboutPage() {
           </h2>
         </FadeIn>
 
-        <Stagger className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
+        <Stagger className="mt-10 grid gap-10 border-t border-line pt-10 md:grid-cols-3">
           {STANDARDS.map((item) => (
             <StaggerItem key={item.step}>
-              <div className="bg-paper p-7 md:p-9 h-full">
+              <div className="h-full">
                 <span className="annotation text-signal">{item.step}</span>
                 <h3 className="display-md mt-4">{item.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-graphite">

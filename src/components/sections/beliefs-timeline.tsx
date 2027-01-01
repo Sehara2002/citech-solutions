@@ -116,7 +116,7 @@ export function BeliefsTimeline({ beliefs }: { beliefs: Belief[] }) {
                   transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
                 >
                   {/* Separate inner card for hover styling so CSS never fights Motion transform */}
-                  <div className="group rounded-sm border border-line bg-paper p-6 md:p-8 transition-[border-color,box-shadow] duration-300 hover:border-signal/45 hover:shadow-[0_14px_32px_-16px_rgba(21,80,224,0.14)]">
+                  <div className="group rounded-2xl bg-paper p-6 md:p-8 shadow-[0_10px_30px_-20px_rgba(16,36,61,0.16)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_-18px_rgba(21,80,224,0.16)]">
                     <span className="annotation text-signal">0{i + 1}</span>
                     <h2 className="display-md mt-2 transition-colors duration-200 group-hover:text-signal">
                       {belief.claim}

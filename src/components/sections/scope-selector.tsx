@@ -316,7 +316,7 @@ export function ScopeSelector() {
                     {active.summary}
                   </p>
 
-                  <div className="mt-4 rounded-sm border border-line bg-wash/50 p-3.5 max-w-md">
+                  <div className="mt-4 border-l-2 border-signal pl-4 py-0.5 max-w-md">
                     <p className="annotation text-signal">Week 1 output</p>
                     <p className="mt-1 text-sm text-ink">{active.weekOne}</p>
                   </div>

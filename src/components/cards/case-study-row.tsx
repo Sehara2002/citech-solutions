@@ -27,7 +27,7 @@ export function CaseStudyRow({
                 0{index + 1}
               </span>
             )}
-            <span className="rounded-sm border border-signal/20 bg-wash px-2.5 py-1 annotation text-signal">
+            <span className="rounded-full bg-wash px-3 py-1 annotation text-signal">
               {study.discipline}
             </span>
           </div>
@@ -45,7 +45,7 @@ export function CaseStudyRow({
         </p>
 
         {study.outcome && (
-          <div className="mt-5 border-l-2 border-signal bg-wash/55 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-ink">
+          <div className="mt-5 border-l-2 border-signal pl-3.5 py-1 text-xs font-medium leading-relaxed text-ink">
             {study.outcome}
           </div>
         )}

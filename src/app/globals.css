@@ -832,15 +832,15 @@
 
   .surface-card {
     overflow: hidden;
-    border: 1px solid var(--color-line);
-    border-radius: 1.1rem;
+    border: 1px solid color-mix(in srgb, var(--color-line) 45%, transparent);
+    border-radius: 1.5rem;
     background: white;
-    box-shadow: 0 12px 30px -25px rgba(16, 36, 61, 0.35);
+    box-shadow: 0 12px 34px -24px rgba(16, 36, 61, 0.24);
   }
 
   .surface-card:hover {
-    border-color: rgba(23, 102, 232, 0.3);
-    box-shadow: 0 24px 48px -30px rgba(23, 102, 232, 0.28);
+    border-color: rgba(23, 102, 232, 0.22);
+    box-shadow: 0 24px 48px -28px rgba(23, 102, 232, 0.22);
   }
 
   .contact-page {

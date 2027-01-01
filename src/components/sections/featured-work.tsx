@@ -24,10 +24,10 @@ export async function FeaturedWork() {
         </div>
       </FadeIn>
 
-      <Stagger className="mt-12 grid gap-6 md:grid-cols-3">
-        {studies.map((study) => (
-          <StaggerItem key={study.slug} className="h-full">
-            <CaseStudyLine study={study} />
+      <Stagger className="mt-12 border-t border-line">
+        {studies.map((study, i) => (
+          <StaggerItem key={study.slug}>
+            <CaseStudyLine study={study} index={i} />
           </StaggerItem>
         ))}
       </Stagger>

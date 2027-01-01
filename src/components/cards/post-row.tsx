@@ -18,7 +18,7 @@ export function PostRow({ post }: { post: Post }) {
           <span className="annotation text-signal">
             {formatDate(post.publishedAt)}
           </span>
-          <span className="rounded-sm border border-line bg-wash/70 px-2 py-0.5 font-mono text-[11px] text-graphite">
+          <span className="rounded-full bg-wash/80 px-2.5 py-0.5 font-mono text-[11px] text-graphite">
             {post.readingMinutes} min read
           </span>
         </div>
