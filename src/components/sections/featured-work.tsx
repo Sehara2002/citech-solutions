@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FadeIn } from "@/components/motion/fade-in";
-import { FeaturedProjectCard } from "@/components/cards/featured-project-card";
+import { FeaturedProjectCarousel } from "@/components/sections/featured-project-carousel";
 import { Section } from "@/components/ui/section";
 import { getFeaturedCaseStudies } from "@/lib/content/case-studies";
 
@@ -22,28 +22,16 @@ export async function FeaturedWork() {
         </div>
       </FadeIn>
 
-      <div className="selected-projects-carousel mt-12" role="region" aria-label="Selected project cards">
-        <div className="selected-projects-viewport">
-          <div className="selected-projects-track">
-            {[false, true].map((decorative) => (
-              <div
-                className="selected-projects-group"
-                key={decorative ? "duplicate" : "projects"}
-                aria-hidden={decorative || undefined}
-              >
-                {studies.map((study, i) => (
-                  <FeaturedProjectCard
-                    key={study.slug}
-                    study={study}
-                    index={i}
-                    decorative={decorative}
-                  />
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <FeaturedProjectCarousel
+        projects={studies.map(({ slug, title, client, summary, discipline, year }) => ({
+          slug,
+          title,
+          client,
+          summary,
+          discipline,
+          year,
+        }))}
+      />
     </Section>
   );
 }

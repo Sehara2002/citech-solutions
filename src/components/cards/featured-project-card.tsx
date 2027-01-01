@@ -1,21 +1,23 @@
 import Link from "next/link";
 import type { CaseStudy } from "@/lib/content/types";
 
+export type FeaturedProject = Pick<
+  CaseStudy,
+  "slug" | "title" | "client" | "summary" | "discipline" | "year"
+>;
+
 export function FeaturedProjectCard({
   study,
   index,
-  decorative = false,
 }: {
-  study: CaseStudy;
+  study: FeaturedProject;
   index: number;
-  decorative?: boolean;
 }) {
   return (
     <Link
       href={`/portfolio/${study.slug}`}
       className="featured-project-card group"
-      tabIndex={decorative ? -1 : undefined}
-      aria-hidden={decorative || undefined}
+      draggable={false}
     >
       <div className="featured-project-card__top">
         <span className="featured-project-card__number">0{index + 1}</span>
